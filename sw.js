@@ -1,5 +1,5 @@
 // Finanzas: funciona sin conexión. La app se guarda en el dispositivo y se actualiza sola cuando hay versión nueva.
-const V = 'finanzas-20261221143920';
+const V = 'finanzas-20261221174340';
 const SHELL = ['./', './index.html', './core.js', './vendor/pdf.min.js', './vendor/pdf.worker.min.js', './vendor/xlsx.full.min.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });

@@ -910,8 +910,17 @@ function investDash(liqBanks, cashW) {
   const { from, to } = pfRange(f.scope, f.period), days = Math.max(1, (Date.parse(to) - Date.parse(from)) / 864e5);
   const pts = C.portfolioSeries(S, f.scope, from, to, Math.max(1, Math.round(days / 300)));
   const pr = C.periodReturn(pts), last = pts.at(-1) || { value: 0, invested: 0, gain: 0 }, stepD = Math.max(1, Math.round(days / 300));
-  const twrSets = [{ label: f.scope === 'all' ? 'Total' : (scopes.find(([k]) => k === f.scope) || [, ''])[1], color: 'var(--ink)', pts: C.twrSeries(pts) }];
-  if (f.scope === 'all') scopes.slice(1).forEach(([k, l], i) => { const sp = C.portfolioSeries(S, k, from, to, stepD); if (sp.some((p) => p.value > 0)) twrSets.push({ label: l, color: PAL[i % PAL.length], pts: C.twrSeries(sp) }); });
+  // Rendimiento acumulado: carteras elegidas por separado o combinadas, siempre sobre el periodo elegido arriba
+  const tw = (f.twrSel ||= ['all']).filter((k) => scopes.some(([x]) => x === k)); if (!tw.length) tw.push('all');
+  const { from: tFrom, to: tTo } = pfRange('all', f.period), tDays = Math.max(1, (Date.parse(tTo) - Date.parse(tFrom)) / 864e5), tStep = Math.max(1, Math.round(tDays / 300));
+  const ser = {}, serOf = (k) => (ser[k] ||= C.portfolioSeries(S, k, tFrom, tTo, tStep));
+  const sumSer = (ks) => serOf(ks[0]).map((p, i) => ks.reduce((a, k) => { const q = serOf(k)[i]; return { date: p.date, value: a.value + q.value, invested: a.invested + q.invested }; }, { date: p.date, value: 0, invested: 0 }));
+  const label = (k) => (k === 'all' ? 'Toda la cartera' : (scopes.find(([x]) => x === k) || [, k])[1]), colorOf = (k) => (k === 'all' ? 'var(--ink)' : PAL[(scopes.findIndex(([x]) => x === k) - 1) % PAL.length]);
+  const parts = tw.filter((k) => k !== 'all'), combine = f.twrComb && parts.length >= 2;
+  const twrSets = [...(tw.includes('all') ? [{ key: 'all', label: 'Toda la cartera', color: 'var(--ink)', thick: true, pts: C.twrSeries(serOf('all')) }] : []),
+    ...(combine ? [{ key: 'comb', label: parts.map(label).join(' + '), color: '#e11d74', thick: true, pts: C.twrSeries(sumSer(parts)) }]
+      : parts.map((k) => ({ key: k, label: label(k), color: colorOf(k), pts: C.twrSeries(serOf(k)) })))];
+  ui._twr = twrSets;
   const yI = C.incomeByYear(S, f.scope), yNow = todayYM().slice(0, 4), incNow = yI[yNow]?.income ?? 0;
   const losing = inv.filter((h) => !h.isCash && h.gain < 0), stale = inv.filter((h) => !h.isCash && !h.live && h.priceDate && (Date.now() - Date.parse(h.priceDate)) / 864e5 > 7);
   const chip = (id, v, l, on) => `<button class="pfc ${on ? 'on' : ''}" data-pf="${id}" data-v="${esc(v)}">${esc(l)}</button>`;
@@ -932,8 +941,11 @@ function investDash(liqBanks, cashW) {
         ${donut(C.groupBy(hs, f.dim))}
         ${f.scope === 'all' ? `<label class="sm" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="pfCash" ${f.cash ? 'checked' : ''}> Incluir bancos y efectivo en el reparto</label>` : ''}</div>
     </div>
-    <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h3>Rendimiento acumulado${f.scope === 'all' ? ' por cartera' : ''}</h3>${twrChart(twrSets)}
-      <p class="sm" style="margin:6px 0 0">Rentabilidad ponderada en el tiempo del periodo elegido: descuenta aportaciones y retiradas, así se comparan carteras de distinto tamaño. ${f.scope === 'all' ? 'La línea gruesa es el conjunto.' : ''}</p></div>
+    <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h3>Rendimiento acumulado</h3>
+      <div class="tabs2">${scopes.map(([k, l]) => `<button class="pfc ${tw.includes(k) ? 'on' : ''}" data-twr="${esc(k)}" aria-pressed="${tw.includes(k)}"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:${k === 'all' ? 'currentColor' : colorOf(k)}"></i>${k === 'all' ? 'Toda la cartera' : esc(l)}</button>`).join('')}
+        ${parts.length >= 2 ? `<label class="sm" style="display:inline-flex;gap:6px;align-items:center;margin-left:6px"><input type="checkbox" id="twrComb" ${combine ? 'checked' : ''}> Combinar en una línea</label>` : ''}</div>
+      ${twrChart(twrSets)}
+      <p class="sm" style="margin:6px 0 0">Rentabilidad ponderada en el tiempo (como Portfolio Performance) en el periodo elegido arriba: descuenta aportaciones y retiradas, así puedes comparar carteras de distinto tamaño. Marca varias para compararlas o combínalas en una sola línea.</p></div>
     <div class="pfg2">
       <div><h3>Plusvalía latente por posición${losing.length ? ` · <span class="dn">${losing.length} en pérdidas</span>` : ''}</h3>${gainBars(inv, f.allBars)}</div>
       <div><h3>Ventas y rentas por año</h3>${yearBars(yI) || '<p class="sm">Sin ventas ni rentas registradas.</p>'}</div>
@@ -958,7 +970,19 @@ function taxDialog() {
     toast('Clasificación guardada'); changed(); };
   d.showModal();
 }
+function bindTwr() {
+  const svg = $('#twSvg'), tip = $('#twTip'), sets = ui._twr; if (!svg || !tip || !sets?.length) return;
+  const hit = $('#twHit'), cross = $('#twCross'), n = sets[0].pts.length;
+  const move = (ev) => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, x = (ev.clientX - r.left) / r.width * vb.width, L = +hit.getAttribute('x'), w = +hit.getAttribute('width');
+    const i = Math.max(0, Math.min(n - 1, Math.round((x - L) / w * (n - 1)))), px = L + i / Math.max(1, n - 1) * w;
+    cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.setAttribute('opacity', '.35'); tip.hidden = false;
+    tip.innerHTML = `<b>${sets[0].pts[i].date.split('-').reverse().join('/')}</b>` + sets.map((s) => { const v = s.pts[i]?.pct ?? 0; return `<br><span style="color:${s.color === 'var(--ink)' ? 'inherit' : s.color}">━</span> ${esc(s.label)} <span class="${updn(v)}">${v >= 0 ? '+' : ''}${fmt(v * 100, 1)} %</span>`; }).join('');
+    const left = px / vb.width * r.width; tip.style.left = `${Math.min(r.width - 220, Math.max(0, left + 10))}px`; tip.style.top = '8px'; };
+  hit.addEventListener('mousemove', move); hit.addEventListener('touchmove', (e) => move(e.touches[0]), { passive: true });
+  hit.addEventListener('mouseleave', () => { tip.hidden = true; cross.setAttribute('opacity', '0'); });
+}
 function bindDash() {
+  bindTwr();
   const svg = $('#pfSvg'), tip = $('#pfTip'); if (!svg || !tip) return;
   const f = pf(), { from, to } = pfRange(f.scope, f.period), days = Math.max(1, (Date.parse(to) - Date.parse(from)) / 864e5), pts = C.portfolioSeries(S, f.scope, from, to, Math.max(1, Math.round(days / 300)));
   const hit = $('#pfHit'), cross = $('#pfCross');
@@ -1043,15 +1067,18 @@ function twrChart(sets) {
   const all = sets.flatMap((s) => s.pts); if (all.length < 2) return '<p class="sm">Aún no hay datos suficientes en este periodo.</p>';
   const narrow = matchMedia('(max-width:600px)').matches, W = narrow ? 420 : 1100, H = narrow ? 220 : 240, L = 46, Rr = 10, T = 10, B = 24;
   const dates = sets[0].pts.map((p) => p.date), xs = (i, n) => L + i / Math.max(1, n - 1) * (W - L - Rr);
-  let lo = Math.min(0, ...all.map((p) => p.pct)), hi = Math.max(0.01, ...all.map((p) => p.pct)); const pad = (hi - lo) * 0.08; hi += pad; lo -= lo < 0 ? pad : 0;
-  const ys = (v) => T + (hi - v) / (hi - lo) * (H - T - B), ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => lo + (hi - lo) * f);
+  let lo = Math.min(0, ...all.map((p) => p.pct)), hi = Math.max(0.01, ...all.map((p) => p.pct));
+  const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw)), stepT = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((x) => x >= raw);
+  lo = Math.floor(lo / stepT) * stepT; hi = Math.ceil(hi / stepT) * stepT;
+  const ys = (v) => T + (hi - v) / (hi - lo) * (H - T - B), ticks = []; for (let v = lo; v <= hi + 1e-9; v += stepT) ticks.push(v);
   const months = []; dates.forEach((d, i) => { const m = d.slice(0, 7); if (!months.length || months.at(-1).m !== m) months.push({ m, i }); }); const every = Math.ceil(months.length / (narrow ? 4 : 10));
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Rendimiento acumulado">
+  return `<div style="position:relative"><svg id="twSvg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Rendimiento acumulado">
     ${ticks.map((v) => `<line x1="${L}" x2="${W - Rr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${ys(v) + 4}" text-anchor="end" font-size="11" fill="var(--mut)">${fmt(v * 100, 0)} %</text>`).join('')}
     <line x1="${L}" x2="${W - Rr}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--mut)"/>
     ${months.filter((_, k) => k % every === 0).map((m) => `<text x="${xs(m.i, dates.length)}" y="${H - 6}" font-size="11" fill="var(--mut)">${MESC[+m.m.slice(5) - 1]} ${m.m.slice(2, 4)}</text>`).join('')}
-    ${sets.map((s, k) => `<path d="${s.pts.map((p, i) => `${i ? 'L' : 'M'}${xs(i, s.pts.length).toFixed(1)},${ys(p.pct).toFixed(1)}`).join('')}" fill="none" stroke="${s.color}" stroke-width="${k ? 1.6 : 2.6}"${k ? ' opacity=".9"' : ''}><title>${esc(s.label)}: ${fmt(s.pts.at(-1).pct * 100, 1)} %</title></path>`).join('')}
-  </svg><div class="sm" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px">${sets.map((s) => { const v = s.pts.at(-1).pct; return `<span><b style="color:${s.color}">━</b> ${esc(s.label)} <b class="num ${updn(v)}">${v >= 0 ? '+' : ''}${fmt(v * 100, 1)} %</b></span>`; }).join('')}</div>`;
+    ${sets.map((s) => `<path d="${s.pts.map((p, i) => `${i ? 'L' : 'M'}${xs(i, s.pts.length).toFixed(1)},${ys(p.pct).toFixed(1)}`).join('')}" fill="none" stroke="${s.color}" stroke-width="${s.thick ? 2.6 : 1.7}"/>`).join('')}
+    <line id="twCross" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--ink)" opacity="0"/><rect id="twHit" x="${L}" y="0" width="${W - L - Rr}" height="${H}" fill="transparent"/>
+  </svg><div id="twTip" class="tip" hidden></div><div class="sm" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px">${sets.map((s) => { const v = s.pts.at(-1).pct; return `<span><b style="color:${s.color}">━</b> ${esc(s.label)} <b class="num ${updn(v)}">${v >= 0 ? '+' : ''}${fmt(v * 100, 1)} %</b></span>`; }).join('')}</div></div>`;
 }
 const QK = 'finanzas.quoteKeys';
 const quoteKeys = () => { try { return JSON.parse(localStorage.getItem(QK) || '{}'); } catch { return {}; } };
@@ -1063,7 +1090,7 @@ const CAN_FETCH = !/(^|\.)claude(usercontent)?\.(ai|com)$|claudeusercontent/.tes
 async function runQuotes(id, quiet = false) {
   const b = S.brokers.find((x) => x.id === id); if (!b || quoting.has(id)) return;
   if (!CAN_FETCH) { if (!quiet) toast('Las cotizaciones solo funcionan en la app de Chrome: aquí Claude no deja conectarse a otros sitios.'); return; }
-  if (ui.yahoo == null) ui.yahoo = await C.connectorAlive((u) => fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(1500) }));
+  if (!ui.yahoo) ui.yahoo = await C.connectorAlive((u) => fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(1500) }));
   if (!ui.yahoo && !hasKeys()) { if (!quiet) quotesDialog(id); return; }
   quoting.add(id); ui.quoteProgress = { id, done: 0, total: 0, sym: '' }; if (location.hash === '#patrimonio') route();
   try {
@@ -1076,6 +1103,23 @@ async function runQuotes(id, quiet = false) {
   } finally { quoting.delete(id); ui.quoteProgress = null; if (location.hash === '#patrimonio') route(); }
 }
 /** Una vez al abrir la app o Patrimonio, si hay claves y los precios tienen más de 6 horas. */
+async function connectorDiag() {
+  const out = $('#qDiag'), say = (h) => { out.innerHTML = h; };
+  if (!CAN_FETCH) return say('Dentro de Claude no se puede: usa la app de Chrome.');
+  say('Probando…');
+  let ping;
+  try { const r = await fetch(C.CONNECTOR + '/ping', { cache: 'no-store', signal: AbortSignal.timeout(2500) }); ping = await r.json(); }
+  catch (e) {
+    ui.yahoo = false;
+    return say(`<span class="dn">✘ El conector no responde.</span> ${location.protocol === 'https:' ? 'Si está instalado, Chrome puede estar bloqueando el acceso: pulsa el icono a la izquierda de la dirección y permite «Apps y servicios de este dispositivo» (red local). ' : ''}Para dejarlo siempre en marcha, abre la carpeta <b>Finanzas</b> del Mac y ejecuta <b>Instalar conector.command</b> (clic derecho › Abrir la primera vez). <span class="sm">(${esc(e.name || '')})</span>`);
+  }
+  ui.yahoo = true;
+  try {
+    const r = await fetch(C.CONNECTOR + '/y/v8/finance/chart/AAPL?range=5d&interval=1d', { cache: 'no-store', signal: AbortSignal.timeout(30000) }), j = await r.json(), m = j?.chart?.result?.[0]?.meta;
+    if (m?.regularMarketPrice) say(`<span class="up">✔ Conector en marcha${ping.service ? ' (instalado como servicio)' : ''} y Yahoo responde</span> (AAPL ${fmt(m.regularMarketPrice, 2)} $). Ya puedes pulsar «Actualizar histórico».`);
+    else say(`<span class="dn">✘ El conector funciona pero Yahoo no devuelve datos</span>: ${esc(j?.error || j?.chart?.error?.description || 'respuesta vacía')}. ${(ping.v || 1) < 3 ? ' Tienes la versión antigua del conector: descomprime el último Finanzas.zip y vuelve a ejecutar «Instalar conector.command» (la nueva sortea este bloqueo usando Chrome).' : ping.chrome ? ' Yahoo está bloqueando también a Chrome: prueba en unos minutos.' : ' El conector no encuentra Google Chrome en Aplicaciones para sortear el bloqueo.'}`);
+  } catch (e) { say(`<span class="dn">✘ El conector funciona pero no llega a Yahoo</span> (${esc(e.message)}). ¿Hay conexión a internet?`); }
+}
 async function autoQuotes() {
   if (!CAN_FETCH || !navigator.onLine || !S.brokers.length) return;
   if (ui.yahoo == null) { ui.yahoo = await C.connectorAlive((u) => fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(1500) })); if (location.hash === '#patrimonio') route(); }
@@ -1106,8 +1150,10 @@ function quotesDialog(id) {
         <td><select class="in qProv" style="min-height:34px"><option value="">Automático</option>${[['finnhub', 'Finnhub'], ['alphavantage', 'Alpha Vantage'], ['manual', 'Manual']].map(([v, l]) => `<option value="${v}" ${map[p.symbol]?.provider === v ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
         <td><input class="in qCode" value="${esc(map[p.symbol]?.code || '')}" placeholder="${esc(m?.code || 'se busca solo')}" style="width:120px;min-height:34px"></td></tr>`; }).join('')}
     </tbody></table></div></details>
+    <div class="card" style="padding:10px 12px;background:var(--soft)"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:14px">Conector de Yahoo Finance</b><button type="button" class="btn" id="qDiagBtn" style="min-height:34px">Probar conector</button></div><div id="qDiag" class="sm" style="margin-top:6px">Comprueba si el conector está en marcha y si Yahoo responde.</div></div>
     <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap"><button class="btn" value="manual" formnovalidate>Poner precios a mano</button>
       <span style="display:flex;gap:8px"><button class="btn" value="no" formnovalidate>Cancelar</button><button class="btn p" value="ok">Guardar y consultar</button></span></div>`;
+  $('#qDiagBtn').addEventListener('click', connectorDiag);
   d.onclose = () => {
     if (d.returnValue === 'manual') { setTimeout(() => brokerPricesDialog(id), 0); return; }
     if (d.returnValue !== 'ok') return;
@@ -1337,8 +1383,10 @@ function bind(v) {
   on('#pfCash', 'change', (e) => { pf().cash = e.target.checked; const y = scrollY; route(); scrollTo(0, y); });
   on('#pfBars', 'click', () => { pf().allBars = !pf().allBars; const y = scrollY; route(); scrollTo(0, y); });
   on('#pfTax', 'click', taxDialog);
+  on('[data-twr]', 'click', (e) => { const f = pf(), k = e.currentTarget.dataset.twr, sel = new Set(f.twrSel || ['all']); sel.has(k) ? sel.delete(k) : sel.add(k); f.twrSel = [...sel].length ? [...sel] : ['all']; const y = scrollY; route(); scrollTo(0, y); });
+  on('#twrComb', 'change', (e) => { pf().twrComb = e.target.checked; const y = scrollY; route(); scrollTo(0, y); });
   on('#pfHist', 'click', async () => { ui.yahoo = await C.connectorAlive((u) => fetch(u, { cache: 'no-store', signal: AbortSignal.timeout(1500) }));
-    if (!ui.yahoo) { toast('El conector de Yahoo no está en marcha: cierra la app y ábrela con Finanzas.app o «Abrir Finanzas.command».'); route(); return; }
+    if (!ui.yahoo) { toast('No encuentro el conector de Yahoo. Ejecuta una vez «Instalar conector.command» (carpeta Finanzas del Mac) y vuelve a pulsar. Detalles en Patrimonio › Ajustes › Probar conector.'); route(); return; }
     for (const b of S.brokers) await runQuotes(b.id); });
   bindDash();
   on('.brQuote', 'click', (e) => runQuotes(e.target.closest('[data-broker]').dataset.broker));
