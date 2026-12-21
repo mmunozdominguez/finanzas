@@ -9,9 +9,9 @@ var FinCore = (() => {
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
-      for (let key of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key) && key !== except)
-          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+      for (let key2 of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key2) && key2 !== except)
+          __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
     }
     return to;
   };
@@ -36,6 +36,7 @@ var FinCore = (() => {
     addManualPrice: () => addManualPrice,
     addPlanItem: () => addPlanItem,
     allCategories: () => allCategories,
+    applyInbox: () => applyInbox,
     autoTax: () => autoTax,
     brokerSummary: () => brokerSummary,
     cashBalance: () => cashBalance,
@@ -47,10 +48,12 @@ var FinCore = (() => {
     contributionsByYear: () => contributionsByYear,
     correct: () => correct,
     correctMany: () => correctMany,
+    decryptJson: () => decryptJson,
     defaultQuoteCode: () => defaultQuoteCode,
     deleteCategory: () => deleteCategory,
     derive: () => derive,
     emptyStore: () => emptyStore,
+    encryptJson: () => encryptJson,
     firstDate: () => firstDate,
     groupBy: () => groupBy,
     groupKindOf: () => groupKindOf,
@@ -74,6 +77,7 @@ var FinCore = (() => {
     lastFx: () => lastFx,
     migratePlan: () => migratePlan,
     monthSpan: () => monthSpan,
+    newInboxId: () => newInboxId,
     normalizeMerchant: () => normalizeMerchant,
     num: () => num,
     occurs: () => occurs,
@@ -95,6 +99,9 @@ var FinCore = (() => {
     portfolioSeries: () => portfolioSeries,
     position: () => position,
     priceAt: () => priceAt,
+    pullInbox: () => pullInbox,
+    pushInbox: () => pushInbox,
+    readInbox: () => readInbox,
     refreshQuotes: () => refreshQuotes,
     refreshYahoo: () => refreshYahoo,
     removeAsset: () => removeAsset,
@@ -108,6 +115,7 @@ var FinCore = (() => {
     shiftMonth: () => shiftMonth,
     similarityKey: () => similarityKey,
     splitParty: () => splitParty,
+    twrSeries: () => twrSeries,
     txId: () => txId,
     unitsAt: () => unitsAt,
     updatePlanItem: () => updatePlanItem,
@@ -276,7 +284,7 @@ var FinCore = (() => {
     if (!/^Tarjeta/i.test(String(rows[0]?.[0] ?? ""))) throw new Error("No parece una exportaci\xF3n de tarjeta de ING.");
     const digits = String(rows[0][2] ?? "").replace(/\D/g, "");
     if (digits.length < 4) throw new Error("No encuentro el n\xFAmero de tarjeta en la cabecera.");
-    const key = "CARD-" + digits.slice(-4);
+    const key2 = "CARD-" + digits.slice(-4);
     const head = rows.findIndex((r) => /FECHA VALOR/i.test(String(r[0])));
     if (head < 0) throw new Error("Falta la fila de cabecera (FECHA VALOR).");
     const H = rows[head].map((h) => String(h).toUpperCase());
@@ -291,8 +299,8 @@ var FinCore = (() => {
       const n2 = (seen.get(base) ?? 0) + 1;
       seen.set(base, n2);
       return {
-        id: txId(key, date, amount, null, description.replace(/\s+/g, " ") + "#" + n2),
-        iban: key,
+        id: txId(key2, date, amount, null, description.replace(/\s+/g, " ") + "#" + n2),
+        iban: key2,
         date,
         description,
         amount,
@@ -306,7 +314,7 @@ var FinCore = (() => {
     });
     const bad = txs.filter((t) => !t.date || isNaN(t.amount));
     const a = {
-      iban: key,
+      iban: key2,
       product: "TARJETA",
       accountKind: "card",
       opening: null,
@@ -721,10 +729,10 @@ var FinCore = (() => {
     s.overrides[tx.id] = { ...s.overrides[tx.id] ?? {}, group, category, scope };
     let n2 = 1;
     if (similar) {
-      const key = similarityKey(tx);
-      s.rules = s.rules.filter((r) => !(r.field === key.field && r.value === key.value));
-      s.rules.push({ id: hash(key.field + key.value), ...key, group, category, scope, created: (/* @__PURE__ */ new Date()).toISOString() });
-      n2 = derive(s).filter((t) => (key.field === "merchant" ? t.merchant : t.counterparty) === key.value).length;
+      const key2 = similarityKey(tx);
+      s.rules = s.rules.filter((r) => !(r.field === key2.field && r.value === key2.value));
+      s.rules.push({ id: hash(key2.field + key2.value), ...key2, group, category, scope, created: (/* @__PURE__ */ new Date()).toISOString() });
+      n2 = derive(s).filter((t) => (key2.field === "merchant" ? t.merchant : t.counterparty) === key2.value).length;
     }
     s.updated = (/* @__PURE__ */ new Date()).toISOString();
     return n2;
@@ -1091,11 +1099,11 @@ var FinCore = (() => {
     });
     const seen = /* @__PURE__ */ new Map(), txs = [];
     raw.forEach((r, i) => {
-      const key = ["DEGIRO", r.date, r.time, r.isin, r.qty, r.total.toFixed(2), r.order].join("|"), k = seen.get(key) ?? 0;
-      seen.set(key, k + 1);
+      const key2 = ["DEGIRO", r.date, r.time, r.isin, r.qty, r.total.toFixed(2), r.order].join("|"), k = seen.get(key2) ?? 0;
+      seen.set(key2, k + 1);
       const listing = skip.has(i);
       txs.push({
-        id: hash(key + "#" + k),
+        id: hash(key2 + "#" + k),
         date: r.date,
         type: listing ? "other" : r.qty > 0 ? "buy" : "sell",
         symbol: r.isin,
@@ -1537,6 +1545,18 @@ var FinCore = (() => {
     }
     return y;
   }
+  function twrSeries(pts) {
+    let acc = 1;
+    const out = [];
+    pts.forEach((b, i) => {
+      if (i > 0) {
+        const a = pts[i - 1], flow = b.invested - a.invested, base = a.value + Math.max(0, flow), end = b.value + Math.max(0, -flow);
+        if (base > 1 && end > 0) acc *= end / base;
+      }
+      out.push({ date: b.date, pct: acc - 1 });
+    });
+    return out;
+  }
 
   // src/core/yahoo.ts
   var CONNECTOR = "http://127.0.0.1:47615";
@@ -1662,5 +1682,88 @@ var FinCore = (() => {
       return false;
     }
   }
+
+  // src/core/sync.ts
+  var enc = new TextEncoder();
+  var dec = new TextDecoder();
+  var b64 = (u) => {
+    let s = "";
+    u.forEach((c) => s += String.fromCharCode(c));
+    return btoa(s);
+  };
+  var unb64 = (s) => Uint8Array.from(atob(s.replace(/\s/g, "")), (c) => c.charCodeAt(0));
+  async function key(pass, salt) {
+    const k = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 15e4, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  }
+  async function encryptJson(obj, pass) {
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await key(pass, salt), enc.encode(JSON.stringify(obj))));
+    return JSON.stringify({ v: 1, app: "finanzas-bandeja", salt: b64(salt), iv: b64(iv), data: b64(ct) });
+  }
+  async function decryptJson(txt, pass) {
+    const o = JSON.parse(txt);
+    if (o?.app !== "finanzas-bandeja") throw new Error("El archivo de la bandeja no es de Finanzas.");
+    try {
+      return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(o.iv) }, await key(pass, unb64(o.salt)), unb64(o.data))));
+    } catch {
+      throw new Error("Contrase\xF1a de la bandeja incorrecta.");
+    }
+  }
+  var api = (c) => `https://api.github.com/repos/${c.repo.replace(/^https:\/\/github\.com\//, "").replace(/\/$/, "")}/contents/${c.path ?? "bandeja.json"}`;
+  var hdr = (c) => ({ Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" });
+  function ghError(status) {
+    return status === 401 ? "Token de GitHub no v\xE1lido o caducado." : status === 403 ? "El token no tiene permiso de escritura en ese repositorio (Contents: Read and write)." : status === 404 ? "No encuentro el repositorio: revisa usuario/nombre y que el token tenga acceso a \xE9l." : `GitHub respondi\xF3 ${status}.`;
+  }
+  async function readInbox(c, fetchFn) {
+    const r = await fetchFn(api(c) + `?t=${Date.now()}`, { headers: hdr(c), cache: "no-store" });
+    if (r.status === 404) {
+      const repo = await fetchFn(api(c).replace(/\/contents\/.*$/, ""), { headers: hdr(c) });
+      if (!repo.ok) throw new Error(ghError(repo.status));
+      return { entries: [], sha: null };
+    }
+    if (!r.ok) throw new Error(ghError(r.status));
+    const j = await r.json(), txt = dec.decode(unb64(j.content));
+    return { entries: (await decryptJson(txt, c.pass)).entries ?? [], sha: j.sha };
+  }
+  async function writeInbox(c, fetchFn, entries, sha, msg) {
+    const body = { message: msg, content: b64(enc.encode(await encryptJson({ entries }, c.pass))), ...sha ? { sha } : {} };
+    const r = await fetchFn(api(c), { method: "PUT", headers: { ...hdr(c), "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (r.status === 409 || r.status === 422) return false;
+    if (!r.ok) throw new Error(ghError(r.status));
+    return true;
+  }
+  async function pushInbox(c, fetchFn, add) {
+    for (let i = 0; i < 4; i++) {
+      const { entries, sha } = await readInbox(c, fetchFn), have = new Set(entries.map((e) => e.id));
+      if (await writeInbox(c, fetchFn, [...entries, ...add.filter((e) => !have.has(e.id))], sha, `Finanzas: ${add.length} apunte(s) desde el m\xF3vil`)) return entries.length + add.length;
+    }
+    throw new Error("No se ha podido guardar en la bandeja: int\xE9ntalo de nuevo.");
+  }
+  async function pullInbox(c, fetchFn, s) {
+    for (let i = 0; i < 4; i++) {
+      const { entries, sha } = await readInbox(c, fetchFn);
+      if (!entries.length) return { added: 0, entries: [] };
+      const added = applyInbox(s, entries);
+      if (await writeInbox(c, fetchFn, [], sha, `Finanzas: ${entries.length} apunte(s) incorporados en el Mac`)) return { added, entries };
+    }
+    throw new Error("No se ha podido vaciar la bandeja: int\xE9ntalo de nuevo.");
+  }
+  function applyInbox(s, entries) {
+    const have = new Set(s.raw.map((r) => r.id));
+    let n2 = 0;
+    for (const e of entries) {
+      const id = "ph" + e.id;
+      if (have.has(id)) continue;
+      const amount = e.kind === "in" ? Math.abs(e.amount) : -Math.abs(e.amount);
+      s.raw.push({ id, iban: CASH, date: e.date, description: e.description, amount, balance: null, source: "manual", seq: 0 });
+      s.overrides[id] = { group: e.group, category: e.category };
+      have.add(id);
+      n2++;
+    }
+    if (n2) s.updated = (/* @__PURE__ */ new Date()).toISOString();
+    return n2;
+  }
+  var newInboxId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
   return __toCommonJS(index_exports);
 })();

@@ -3,7 +3,7 @@
   "short_name": "Finanzas",
   "description": "Gastos, plan anual, impuestos de autónomo y patrimonio, con tus datos en tu propio archivo.",
   "lang": "es",
-  "start_url": "./#personal",
+  "start_url": "./#patrimonio",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f4f5f7",

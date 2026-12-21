@@ -49,7 +49,7 @@ nav.tabs a .cnt{display:inline-block;min-width:18px;padding:0 5px;margin-left:4p
   <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
     <div class="brand">Finanzas<b>.</b></div>
     <nav class="tabs" id="tabs">
-      <a href="#personal">Personal</a><a href="#plan">Plan</a><a href="#profesional">Profesional</a><a href="#revisar">Revisar</a><a href="#movimientos">Movimientos</a><a href="#efectivo">Efectivo</a><a href="#patrimonio">Patrimonio</a><a href="#datos">Datos</a>
+      <a href="#patrimonio">Patrimonio</a><a href="#personal">Personal</a><a href="#efectivo">Efectivo</a><a href="#profesional">Profesional</a><a href="#plan">Plan</a><a href="#movimientos">Movimientos</a><a href="#revisar">Revisar</a><a href="#datos">Datos</a>
     </nav>
   </div>
   <div class="status" id="status"><span class="dot"></span><span>Iniciando…</span></div>
@@ -173,7 +173,7 @@ const canPick = () => typeof window.showSaveFilePicker === 'function';
 async function openViewFile(file) {
   try {
     const txt = await file.text(), st = C.validateStore(JSON.parse(txt));
-    S = st; TX = C.derive(S); await idbSet(txt).catch(() => {}); lsSet('finanzas.viewAt', new Date().toISOString()); lsSet('finanzas.viewName', file.name);
+    S = st; await reapplyLocal(); await idbSet(txt).catch(() => {}); lsSet('finanzas.viewAt', new Date().toISOString()); lsSet('finanzas.viewName', file.name);
     setStatus('ok', 'Modo consulta · ' + file.name); route(); toast(`Datos de «${file.name}» cargados`);
   } catch (e) { toast('Ese archivo no es un finanzas.json válido: ' + e.message); }
 }
@@ -246,6 +246,7 @@ async function save() {
 function changed() { TX = C.derive(S); save(); route(); }
 
 async function boot() {
+  setTimeout(() => pullPhone(true), 2500);
   const use = window.claude?.use;
   ui.desktop = use ? await use('desktop').catch(() => null) : null;
   ui.downloads = use ? await use('downloads').catch(() => null) : null;
@@ -261,7 +262,7 @@ async function boot() {
     if (await restoreHandle()) { TX = C.derive(S); route(); return; }
     ui.mode = canPick() || !window.indexedDB ? 'local' : 'view';
     const v = await idbGet(); if (v) { try { S = C.validateStore(JSON.parse(v)); } catch {} }
-    if (ui.mode === 'view') { const at = lsGet('finanzas.viewAt'); setStatus(v ? 'ok' : 'w', v ? `Modo consulta · ${new Date(at || Date.now()).toLocaleDateString('es-ES')}` : 'Modo consulta · abre tu archivo'); }
+    if (ui.mode === 'view') { await reapplyLocal(); const at = lsGet('finanzas.viewAt'); setStatus(v ? 'ok' : 'w', v ? `Modo consulta · ${new Date(at || Date.now()).toLocaleDateString('es-ES')}` : 'Modo consulta · abre tu archivo'); }
     else setStatus('w', 'Datos solo en este navegador');
   }
   TX = C.derive(S); route();
@@ -410,7 +411,9 @@ function cashDialog() {
     if (d.returnValue !== 'ok') return;
     const amt = Number($('#cAmt').value.replace(/\./g, '').replace(',', '.')); if (!(amt > 0)) { toast('Importe no válido'); return; }
     let gc = $('#cCat').value.split('|'); if ($('#cCat').value === '__new') { gc = createFromFields('cn'); if (!gc) return; }
-    const [g, c] = gc; C.addCash(S, $('#cDate').value, amt, $('#cDesc').value.trim() || 'Gasto en efectivo', g, c); toast('Apuntado'); changed();
+    const [g, c] = gc;
+    if (ui.mode === 'view') { phoneCash({ id: C.newInboxId(), date: $('#cDate').value, amount: amt, description: $('#cDesc').value.trim() || 'Gasto en efectivo', group: g, category: c, kind: 'out', at: new Date().toISOString(), device: 'móvil' }); return; }
+    C.addCash(S, $('#cDate').value, amt, $('#cDesc').value.trim() || 'Gasto en efectivo', g, c); toast('Apuntado'); changed();
   };
   d.showModal();
 }
@@ -756,6 +759,7 @@ function cashOrigin(r) {
   if (C.isBankMirror(r.id)) { const b = TX.find((x) => x.id === r.id.slice(1)); const acc = b ? `···${b.iban.slice(-4)}` : '';
     return r.amount > 0 ? { k: 'atm', label: `Cajero ${acc}` } : { k: 'dep', label: `Ingresado en banco ${acc}` }; }
   if (/^Arqueo/.test(r.description)) return { k: 'count', label: 'Arqueo' };
+  if (r.id.startsWith('ph')) return r.amount > 0 ? { k: 'in', label: ui.pendingIds?.has(r.id) ? 'Móvil · pendiente del Mac' : 'Entrada desde el móvil' } : { k: 'out', label: ui.pendingIds?.has(r.id) ? 'Móvil · pendiente del Mac' : 'Gasto desde el móvil' };
   return r.amount > 0 ? { k: 'in', label: 'Entrada externa' } : { k: 'out', label: 'Gasto' };
 }
 function efectivo() {
@@ -769,7 +773,8 @@ function efectivo() {
   const evo = ms.map((m) => ({ m, v: endBal(m) })), eMax = Math.max(1, ...evo.map((x) => Math.abs(x.v)));
   const unk = -sum(RX.filter((r) => r.category === 'Efectivo sin detallar'));
   return `<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px"><div><h1>Efectivo</h1><p class="sm" style="margin:4px 0 0">La cartera se llena con las retiradas de cajero (llegan solas con los extractos) y con las entradas que apuntes tú; se vacía con los gastos en efectivo y con lo que ingreses en el banco.</p></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="cashOut">＋ Gasto</button><button class="btn" id="cashIn">＋ Entrada</button><button class="btn" id="cashCount">Contar la cartera</button></div></div>${tl}
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" id="cashOut">＋ Gasto</button><button class="btn" id="cashIn">＋ Entrada</button>${ui.mode === 'view' ? '' : '<button class="btn" id="cashCount">Contar la cartera</button>'}</div></div>${tl}
+  ${ui.mode === 'view' && !syncCfg() ? '<div class="banner">Para apuntar desde el móvil, configura la <a href="#datos">bandeja de GitHub</a> (una vez).</div>' : ''}
   <section class="kpis">
     <div class="kpi dark"><div class="l">En la cartera ahora</div><div class="big num" id="kCash">${eur(bal)}</div><div class="s">${lastCount ? 'Último arqueo el ' + dd(lastCount.date) : 'Sin arqueos: cuenta la cartera de vez en cuando'}</div></div>
     <div class="kpi"><div class="l">Entradas en el periodo</div><div class="big num" id="kCashIn">${eur(atm + ext, 0)}</div><div class="s">Cajero ${eur(atm, 0)} · otras ${eur(ext, 0)}</div></div>
@@ -783,7 +788,7 @@ function efectivo() {
     <td><b style="font-weight:500">${esc(mirror ? (og.k === 'atm' ? 'Retirada de cajero' : 'Ingreso en el banco') : r.description)}</b></td>
     <td><span class="chip ${og.k === 'atm' || og.k === 'in' ? 'a' : og.k === 'count' ? 'w' : ''}">${esc(og.label)}</span></td>
     <td class="sm">${mirror ? '—' : esc(r.category || 'Sin categoría')}</td><td class="n num ${r.amount > 0 ? 'pos' : ''}">${eur(r.amount)}</td><td class="n num sm">${eur(runBy.get(r.id))}</td>
-    <td class="n">${mirror ? '' : `<button class="btn cashDel" aria-label="Borrar" style="min-height:30px;padding:0 9px">×</button>`}</td></tr>`; }).join('') || '<tr><td colspan="7" class="sm">Sin movimientos de efectivo en este periodo.</td></tr>'}
+    <td class="n">${mirror || ui.mode === 'view' ? '' : `<button class="btn cashDel" aria-label="Borrar" style="min-height:30px;padding:0 9px">×</button>`}</td></tr>`; }).join('') || '<tr><td colspan="7" class="sm">Sin movimientos de efectivo en este periodo.</td></tr>'}
   </tbody></table></div>`;
 }
 function assetPriceDialog(id) {
@@ -810,6 +815,7 @@ function cashInDialog() {
     if (d.returnValue !== 'ok') return;
     const amt = Number($('#iAmt').value.replace(/\./g, '').replace(',', '.')); if (!(amt > 0)) { toast('Importe no válido'); return; }
     let gc = $('#iCat').value.split('|'); if ($('#iCat').value === '__new') { gc = createFromFields('in'); if (!gc) return; }
+    if (ui.mode === 'view') { phoneCash({ id: C.newInboxId(), date: $('#iDate').value, amount: amt, description: $('#iDesc').value.trim() || 'Entrada de efectivo', group: gc[0], category: gc[1], kind: 'in', at: new Date().toISOString(), device: 'móvil' }); return; }
     C.addCashIn(S, $('#iDate').value, amt, $('#iDesc').value.trim() || 'Entrada de efectivo', gc[0], gc[1]); toast('Entrada apuntada'); changed();
   };
   d.showModal();
@@ -903,7 +909,9 @@ function investDash(liqBanks, cashW) {
   const inv = hs.filter((h) => !h.isCash || h.source !== 'liquidez');
   const { from, to } = pfRange(f.scope, f.period), days = Math.max(1, (Date.parse(to) - Date.parse(from)) / 864e5);
   const pts = C.portfolioSeries(S, f.scope, from, to, Math.max(1, Math.round(days / 300)));
-  const pr = C.periodReturn(pts), last = pts.at(-1) || { value: 0, invested: 0, gain: 0 };
+  const pr = C.periodReturn(pts), last = pts.at(-1) || { value: 0, invested: 0, gain: 0 }, stepD = Math.max(1, Math.round(days / 300));
+  const twrSets = [{ label: f.scope === 'all' ? 'Total' : (scopes.find(([k]) => k === f.scope) || [, ''])[1], color: 'var(--ink)', pts: C.twrSeries(pts) }];
+  if (f.scope === 'all') scopes.slice(1).forEach(([k, l], i) => { const sp = C.portfolioSeries(S, k, from, to, stepD); if (sp.some((p) => p.value > 0)) twrSets.push({ label: l, color: PAL[i % PAL.length], pts: C.twrSeries(sp) }); });
   const yI = C.incomeByYear(S, f.scope), yNow = todayYM().slice(0, 4), incNow = yI[yNow]?.income ?? 0;
   const losing = inv.filter((h) => !h.isCash && h.gain < 0), stale = inv.filter((h) => !h.isCash && !h.live && h.priceDate && (Date.now() - Date.parse(h.priceDate)) / 864e5 > 7);
   const chip = (id, v, l, on) => `<button class="pfc ${on ? 'on' : ''}" data-pf="${id}" data-v="${esc(v)}">${esc(l)}</button>`;
@@ -924,6 +932,8 @@ function investDash(liqBanks, cashW) {
         ${donut(C.groupBy(hs, f.dim))}
         ${f.scope === 'all' ? `<label class="sm" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="pfCash" ${f.cash ? 'checked' : ''}> Incluir bancos y efectivo en el reparto</label>` : ''}</div>
     </div>
+    <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><h3>Rendimiento acumulado${f.scope === 'all' ? ' por cartera' : ''}</h3>${twrChart(twrSets)}
+      <p class="sm" style="margin:6px 0 0">Rentabilidad ponderada en el tiempo del periodo elegido: descuenta aportaciones y retiradas, así se comparan carteras de distinto tamaño. ${f.scope === 'all' ? 'La línea gruesa es el conjunto.' : ''}</p></div>
     <div class="pfg2">
       <div><h3>Plusvalía latente por posición${losing.length ? ` · <span class="dn">${losing.length} en pérdidas</span>` : ''}</h3>${gainBars(inv, f.allBars)}</div>
       <div><h3>Ventas y rentas por año</h3>${yearBars(yI) || '<p class="sm">Sin ventas ni rentas registradas.</p>'}</div>
@@ -960,6 +970,89 @@ function bindDash() {
   hit.addEventListener('mousemove', move); hit.addEventListener('touchmove', (e) => move(e.touches[0]), { passive: true });
   hit.addEventListener('mouseleave', () => { tip.hidden = true; cross.setAttribute('opacity', '0'); });
 }
+/* ---------- Bandeja del móvil (GitHub) y cotizaciones guardadas en el móvil ---------- */
+const syncCfg = () => { try { const c = JSON.parse(lsGet('finanzas.sync') || 'null'); return c && c.repo && c.token && c.pass ? c : null; } catch { return null; } };
+const ghFetch = (u, init) => fetch(u, init);
+async function pendingGet() { return (await idbGetKey('pending')) || []; }
+async function pendingSet(v) { await idbSetKey('pending', v).catch(() => {}); }
+/** En el móvil: vuelve a poner encima del archivo los apuntes que aún no ha incorporado el Mac, y las cotizaciones consultadas aquí. */
+async function reapplyLocal() {
+  const fileIds = new Set(S.raw.map((r) => r.id)), pend = (await pendingGet()).filter((e) => !fileIds.has('ph' + e.id));
+  await pendingSet(pend); ui.pendingIds = new Set(pend.map((e) => 'ph' + e.id));
+  if (pend.length) C.applyInbox(S, pend);
+  for (const q of (await idbGetKey('viewQuotes')) || []) {
+    const b = S.brokers.find((x) => x.id === q.b); if (!b) continue;
+    const cur = b.prices[q.sym]; if (!cur || cur.date <= q.date) b.prices[q.sym] = { date: q.date, price: q.price, ccy: q.ccy, fx: q.fx, source: 'mercado' };
+    ((b.priceHist ??= {})[q.sym] ??= {})[q.date] ??= { price: q.price, fx: q.fx };
+    if (!b.quotesAt || b.quotesAt < q.at) b.quotesAt = q.at;
+  }
+  TX = C.derive(S);
+}
+async function rememberViewQuotes(b, r) {
+  const log = ((await idbGetKey('viewQuotes')) || []).filter((q) => !(q.b === b.id && r.updated.includes(q.sym)));
+  for (const sym of r.updated) { const p = b.prices[sym]; if (p) log.push({ b: b.id, sym, date: p.date, price: p.price, ccy: p.ccy, fx: p.fx, at: r.at }); }
+  await idbSetKey('viewQuotes', log.slice(-500)).catch(() => {});
+}
+/** Móvil: guarda el apunte en la bandeja cifrada de GitHub y lo muestra ya aquí. */
+async function phoneCash(entry) {
+  const c = syncCfg();
+  if (!c) { toast('Para guardar desde el móvil, configura la bandeja de GitHub en Datos.'); location.hash = '#datos'; return; }
+  try {
+    setStatus('w', 'Guardando en la bandeja…'); await C.pushInbox(c, ghFetch, [entry]);
+    await pendingSet([...(await pendingGet()), entry]); C.applyInbox(S, [entry]); (ui.pendingIds ||= new Set()).add('ph' + entry.id);
+    TX = C.derive(S); setStatus('ok', 'Guardado en la bandeja del móvil'); toast('Guardado. El Mac lo pasará a tu finanzas.json la próxima vez que abras la app.'); route();
+  } catch (e) { setStatus('w', 'No se ha podido guardar'); toast(e.message); }
+}
+/** Mac: trae los apuntes del móvil y los guarda en finanzas.json. */
+async function pullPhone(quiet = true) {
+  const c = syncCfg(); if (!c || ui.mode === 'view' || ui.pulling) return;
+  ui.pulling = true;
+  try {
+    const r = await C.pullInbox(c, ghFetch, S);
+    if (r.entries.length) { lsSet('finanzas.inboxBackup', JSON.stringify(r.entries)); changed(); toast(`${r.added} apunte${r.added === 1 ? '' : 's'} del móvil incorporado${r.added === 1 ? '' : 's'} a finanzas.json`); }
+    else if (!quiet) toast('No hay apuntes nuevos del móvil');
+    ui.syncError = null;
+  } catch (e) { ui.syncError = e.message; if (!quiet) toast(e.message); }
+  finally { ui.pulling = false; }
+}
+function syncSection() {
+  const c = syncCfg() || JSON.parse(lsGet('finanzas.sync') || '{}');
+  return `<div class="card" id="syncCard"><h2>Apuntes desde el iPhone (bandeja en GitHub)</h2>
+    <p class="sm" style="margin:0 0 10px">Safari no puede escribir en iCloud. Para apuntar gastos en efectivo desde el móvil, la app los guarda <b>cifrados con tu contraseña</b> en un repositorio privado de tu GitHub, y el Mac los pasa a <code>finanzas.json</code> al abrirse. Configúralo igual en el Mac y en el móvil.</p>
+    <details class="sm" style="margin-bottom:10px"><summary style="cursor:pointer">Cómo prepararlo (una vez)</summary><ol style="padding-left:18px;margin:6px 0">
+      <li>En GitHub crea un repositorio <b>privado</b>, por ejemplo <code>finanzas-datos</code> (marca «Add a README»).</li>
+      <li>Ve a tu foto › Settings › Developer settings › Personal access tokens › <b>Fine-grained tokens</b> › Generate new token. En «Repository access» elige solo ese repositorio y en «Permissions › Contents» pon <b>Read and write</b>. Copia el token.</li>
+      <li>Pega aquí el repositorio, el token y una contraseña tuya (la misma en todos los dispositivos; si la pierdes, la bandeja no se puede leer).</li></ol></details>
+    <div class="filters"><label class="sm" style="flex:1 1 200px">Repositorio<br><input class="in" id="syRepo" value="${esc(c.repo || '')}" placeholder="mmunozdominguez/finanzas-datos" autocomplete="off" spellcheck="false" style="width:100%"></label>
+      <label class="sm" style="flex:1 1 220px">Token de GitHub<br><input class="in" id="syTok" type="password" value="${esc(c.token || '')}" autocomplete="off" style="width:100%"></label>
+      <label class="sm" style="flex:1 1 160px">Contraseña de la bandeja<br><input class="in" id="syPass" type="password" value="${esc(c.pass || '')}" autocomplete="new-password" style="width:100%"></label></div>
+    <div class="filters" style="margin-top:8px"><button class="btn p" id="sySave">Guardar y probar</button>${syncCfg() && ui.mode !== 'view' ? '<button class="btn" id="syPull">Traer apuntes del móvil</button>' : ''}${syncCfg() ? '<button class="btn" id="syOff">Desconectar este dispositivo</button>' : ''}</div>
+    <p class="sm" style="margin:8px 0 0">${syncCfg() ? (ui.syncError ? `<span class="dn">${esc(ui.syncError)}</span>` : 'Conectado. El token y la contraseña se guardan solo en este dispositivo.') : 'Sin configurar.'}</p></div>`;
+}
+function bindSync(on) {
+  on('#sySave', 'click', async () => {
+    const c = { repo: $('#syRepo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\/$/, ''), token: $('#syTok').value.trim(), pass: $('#syPass').value };
+    if (!/^[\w.-]+\/[\w.-]+$/.test(c.repo) || !c.token || c.pass.length < 6) { toast('Indica usuario/repositorio, el token y una contraseña de al menos 6 caracteres.'); return; }
+    try { const r = await C.readInbox(c, ghFetch); lsSet('finanzas.sync', JSON.stringify(c)); ui.syncError = null; toast(`Bandeja conectada${r.entries.length ? ` · ${r.entries.length} apunte(s) pendientes` : ''}`); if (ui.mode !== 'view') await pullPhone(false); route(); }
+    catch (e) { toast(e.message); }
+  });
+  on('#syPull', 'click', () => pullPhone(false));
+  on('#syOff', 'click', () => { lsSet('finanzas.sync', ''); route(); });
+}
+function twrChart(sets) {
+  const all = sets.flatMap((s) => s.pts); if (all.length < 2) return '<p class="sm">Aún no hay datos suficientes en este periodo.</p>';
+  const narrow = matchMedia('(max-width:600px)').matches, W = narrow ? 420 : 1100, H = narrow ? 220 : 240, L = 46, Rr = 10, T = 10, B = 24;
+  const dates = sets[0].pts.map((p) => p.date), xs = (i, n) => L + i / Math.max(1, n - 1) * (W - L - Rr);
+  let lo = Math.min(0, ...all.map((p) => p.pct)), hi = Math.max(0.01, ...all.map((p) => p.pct)); const pad = (hi - lo) * 0.08; hi += pad; lo -= lo < 0 ? pad : 0;
+  const ys = (v) => T + (hi - v) / (hi - lo) * (H - T - B), ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => lo + (hi - lo) * f);
+  const months = []; dates.forEach((d, i) => { const m = d.slice(0, 7); if (!months.length || months.at(-1).m !== m) months.push({ m, i }); }); const every = Math.ceil(months.length / (narrow ? 4 : 10));
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Rendimiento acumulado">
+    ${ticks.map((v) => `<line x1="${L}" x2="${W - Rr}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${ys(v) + 4}" text-anchor="end" font-size="11" fill="var(--mut)">${fmt(v * 100, 0)} %</text>`).join('')}
+    <line x1="${L}" x2="${W - Rr}" y1="${ys(0)}" y2="${ys(0)}" stroke="var(--mut)"/>
+    ${months.filter((_, k) => k % every === 0).map((m) => `<text x="${xs(m.i, dates.length)}" y="${H - 6}" font-size="11" fill="var(--mut)">${MESC[+m.m.slice(5) - 1]} ${m.m.slice(2, 4)}</text>`).join('')}
+    ${sets.map((s, k) => `<path d="${s.pts.map((p, i) => `${i ? 'L' : 'M'}${xs(i, s.pts.length).toFixed(1)},${ys(p.pct).toFixed(1)}`).join('')}" fill="none" stroke="${s.color}" stroke-width="${k ? 1.6 : 2.6}"${k ? ' opacity=".9"' : ''}><title>${esc(s.label)}: ${fmt(s.pts.at(-1).pct * 100, 1)} %</title></path>`).join('')}
+  </svg><div class="sm" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px">${sets.map((s) => { const v = s.pts.at(-1).pct; return `<span><b style="color:${s.color}">━</b> ${esc(s.label)} <b class="num ${updn(v)}">${v >= 0 ? '+' : ''}${fmt(v * 100, 1)} %</b></span>`; }).join('')}</div>`;
+}
 const QK = 'finanzas.quoteKeys';
 const quoteKeys = () => { try { return JSON.parse(localStorage.getItem(QK) || '{}'); } catch { return {}; } };
 const saveQuoteKeys = (k) => { try { localStorage.setItem(QK, JSON.stringify(k)); } catch { /* sin almacenamiento */ } };
@@ -978,7 +1071,7 @@ async function runQuotes(id, quiet = false) {
     const r = ui.yahoo ? await C.refreshYahoo(b, (u) => fetch(u, { cache: 'no-store' }), prog) : await C.refreshQuotes(b, quoteKeys(), (u) => fetch(u, { cache: 'no-store' }), prog);
     if (ui.yahoo && r.failed.length && r.failed.every((f) => /conector no responde/.test(f.reason))) ui.yahoo = false;
     ui.quoteResult = { ...(ui.quoteResult || {}), [id]: r };
-    if (r.updated.length) save();
+    if (r.updated.length) { if (ui.mode === 'view') await rememberViewQuotes(b, r); else save(); }
     if (!quiet || r.failed.length) toast(`${b.name}: ${r.updated.length} títulos actualizados${r.days ? ` · ${r.days.toLocaleString('es-ES')} cierres nuevos` : ''}${r.failed.length ? ` · ${r.failed.length} sin precio` : ''}`);
   } finally { quoting.delete(id); ui.quoteProgress = null; if (location.hash === '#patrimonio') route(); }
 }
@@ -1129,15 +1222,16 @@ function assetCard(a) {
   </div>`;
 }
 function patrimonio() {
+  if (!TX.length && !S.brokers.length && !S.assets.length) return emptyState();
   const liq = S.accounts.filter((a) => !a.closed && S.balances[a.iban]); const tot = liq.reduce((s, a) => s + S.balances[a.iban].balance, 0);
-  const cash = C.cashBalance(S), pos = S.assets.map((a) => C.position(S, a.id)), brs = S.brokers.map((b) => C.brokerSummary(b)), inv = pos.reduce((a, p) => a + p.value, 0) + brs.reduce((a, b) => a + b.value, 0), invIn = pos.reduce((a, p) => a + p.invested, 0) + brs.reduce((a, b) => a + (b.cashKnown ? b.netIn : b.cost), 0);
+  const cash = C.cashBalance(S), pos = S.assets.map((a) => C.position(S, a.id)), brs = S.brokers.map((b) => C.brokerSummary(b)), brCash = brs.reduce((a, b) => a + (b.cashKnown ? b.cash : 0), 0), inv = pos.reduce((a, p) => a + p.value, 0) + brs.reduce((a, b) => a + b.value, 0), invIn = pos.reduce((a, p) => a + p.invested, 0) + brs.reduce((a, b) => a + (b.cashKnown ? b.netIn : b.cost), 0);
   return `<h1>Patrimonio</h1>
   ${pos.length || brs.length ? investDash(tot, cash) : ''}
   <section class="kpis">
-    <div class="kpi dark"><div class="l">Patrimonio total</div><div class="big num" id="kNet">${eur(tot + cash + inv, 0)}</div><div class="s">Bancos, efectivo e inversiones</div></div>
+    <div class="kpi dark"><div class="l">Patrimonio total</div><div class="big num" id="kNet">${eur(tot + cash + inv, 0)}</div><div class="s">Bancos, brókers e inversiones${Math.abs(cash) >= 1 ? ` · ${eur(cash, 0)} en efectivo` : ''}</div></div>
     <div class="kpi"><div class="l">Liquidez en bancos</div><div class="big num">${eur(tot, 0)}</div><div class="s">Último saldo de cada cuenta abierta</div></div>
-    <div class="kpi"><div class="l">Inversiones</div><div class="big num" id="kInv">${eur(inv, 0)}</div><div class="s">${pos.length || brs.length ? `Aportado ${eur(invIn, 0)} · ${inv - invIn >= 0 ? '+' : ''}${eur(inv - invIn, 0)}` : 'Sube los documentos de tus planes y brókers en Datos'}</div></div>
-    <div class="kpi"><div class="l">Efectivo</div><div class="big num">${eur(cash, 0)}</div><div class="s"><a href="#efectivo">Ver la cartera</a></div></div>
+    <div class="kpi"><div class="l">Inversiones</div><div class="big num" id="kInv">${eur(inv - brCash, 0)}</div><div class="s">${pos.length || brs.length ? `Posiciones y plan de pensiones · ${inv - invIn >= 0 ? '+' : ''}${eur(inv - invIn, 0)} sobre lo aportado` : 'Sube los documentos de tus planes y brókers en Datos'}</div></div>
+    <div class="kpi"><div class="l">Liquidez en brókers</div><div class="big num" id="kBrCash">${eur(brCash, 0)}</div><div class="s">${brs.filter((b) => b.cashKnown).map((b, i) => `${esc(S.brokers[brs.indexOf(b)].name)} ${eur(b.cash, 0)}`).join(' · ') || 'Sube el estado de cuenta de tus brókers'}</div></div>
   </section>
   ${S.brokers.map(brokerCard).join('')}
   ${S.assets.map(assetCard).join('')}
@@ -1147,7 +1241,8 @@ function patrimonio() {
   <div class="banner">Siguiente: Degiro, MyInvestor, Trade Republic, cripto, Crescenta y préstamos.</div>`;
 }
 
-function datos() {
+function datos() { return datosBase() + syncSection(); }
+function datosBase() {
   const li = ui.lastImport;
   return `<h1>Datos</h1>
   <div class="drop" id="drop"><h2 style="margin-bottom:6px">Sube tus extractos</h2>
@@ -1186,17 +1281,18 @@ function datos() {
 
 /* ---------- Navegación y eventos ---------- */
 function route() {
-  const v = (location.hash || '#personal').slice(1);
+  const v = (location.hash || '#patrimonio').slice(1);
   if (v !== route.last) { SEL.clear(); lastCk = null; route.last = v; if (v === 'patrimonio' || !route.autoq) { route.autoq = true; setTimeout(autoQuotes, 800); } }
   const nRev = TX.filter(needsReview).length;
   document.querySelectorAll('#tabs a').forEach((a) => { a.classList.toggle('on', a.getAttribute('href') === '#' + v); if (a.getAttribute('href') === '#revisar') a.innerHTML = 'Revisar' + (nRev ? `<span class="cnt">${nRev}</span>` : ''); });
   const views = { personal, plan, profesional, revisar, movimientos, efectivo, patrimonio, datos };
-  $('#app').innerHTML = accessBanner() + (views[v] || personal)();
+  $('#app').innerHTML = accessBanner() + (views[v] || patrimonio)();
   bind(v);
 }
 function bind(v) {
   const on = (sel, ev, fn) => document.querySelectorAll(sel).forEach((e) => e.addEventListener(ev, fn));
   bindTimeline();
+  bindSync(on);
   on('#viewFile', 'change', (e) => { const f = e.target.files?.[0]; if (f) openViewFile(f); });
   // Plan anual
   on('#pyPrev', 'click', () => { ui.planYear = String(+ui.planYear - 1); route(); }); on('#pyNext', 'click', () => { ui.planYear = String(+ui.planYear + 1); route(); });
