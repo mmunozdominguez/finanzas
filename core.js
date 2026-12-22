@@ -3,6 +3,7 @@ var FinCore = (() => {
   var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __defNormalProp = (obj, key2, value) => key2 in obj ? __defProp(obj, key2, { enumerable: true, configurable: true, writable: true, value }) : obj[key2] = value;
   var __export = (target, all) => {
     for (var name in all)
       __defProp(target, name, { get: all[name], enumerable: true });
@@ -16,73 +17,120 @@ var FinCore = (() => {
     return to;
   };
   var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var __publicField = (obj, key2, value) => __defNormalProp(obj, typeof key2 !== "symbol" ? key2 + "" : key2, value);
 
   // src/core/index.ts
   var index_exports = {};
   __export(index_exports, {
     ASSET_KIND_LABEL: () => ASSET_KIND_LABEL,
+    BROKER_MANUAL_LABEL: () => BROKER_MANUAL_LABEL,
     CASH: () => CASH,
     CATEGORIES: () => CATEGORIES,
+    CHAIN_LABEL: () => CHAIN_LABEL,
     CLASES: () => CLASES,
     CONNECTOR: () => CONNECTOR,
+    EVM_NETS: () => EVM_NETS,
     EXPENSE_GROUPS: () => EXPENSE_GROUPS,
     FREQ_LABEL: () => FREQ_LABEL,
+    MANUAL_KIND_LABEL: () => MANUAL_KIND_LABEL,
+    MANUAL_MOVE_LABEL: () => MANUAL_MOVE_LABEL,
+    MIN_PASS: () => MIN_PASS,
     PENSION_LIMIT_AUTONOMO: () => PENSION_LIMIT_AUTONOMO,
     REGIONES: () => REGIONES,
     SEED_RULES: () => SEED_RULES,
+    VERSION: () => VERSION,
+    addBrokerManual: () => addBrokerManual,
     addCash: () => addCash,
     addCashIn: () => addCashIn,
     addCategory: () => addCategory,
+    addManualInvestment: () => addManualInvestment,
+    addManualMove: () => addManualMove,
     addManualPrice: () => addManualPrice,
     addPlanItem: () => addPlanItem,
+    addWallet: () => addWallet,
+    addWalletSwap: () => addWalletSwap,
     allCategories: () => allCategories,
+    applyCategory: () => applyCategory,
     applyInbox: () => applyInbox,
+    autoGroup: () => autoGroup,
     autoTax: () => autoTax,
     brokerSummary: () => brokerSummary,
+    byDay: () => byDay,
     cashBalance: () => cashBalance,
     cashCount: () => cashCount,
     categoriesOf: () => categoriesOf,
     categorize: () => categorize,
+    cgPrices: () => cgPrices,
     checkAsset: () => checkAsset,
+    clearPlanYear: () => clearPlanYear,
+    closedSymbols: () => closedSymbols,
+    combinedPositions: () => combinedPositions,
+    conceptWords: () => conceptWords,
     connectorAlive: () => connectorAlive,
     contributionsByYear: () => contributionsByYear,
+    copyPlanYear: () => copyPlanYear,
     correct: () => correct,
     correctMany: () => correctMany,
+    createLoan: () => createLoan,
+    cryptoPriceOn: () => cryptoPriceOn,
     decryptJson: () => decryptJson,
     defaultQuoteCode: () => defaultQuoteCode,
     deleteCategory: () => deleteCategory,
     derive: () => derive,
+    detectChain: () => detectChain,
     emptyStore: () => emptyStore,
     encryptJson: () => encryptJson,
+    fillPlanRight: () => fillPlanRight,
+    findSimilar: () => findSimilar,
     firstDate: () => firstDate,
     groupBy: () => groupBy,
     groupKindOf: () => groupKindOf,
+    groupMembers: () => groupMembers,
     hash: () => hash,
     history: () => history,
     holdings: () => holdings,
     ibanFromCcc: () => ibanFromCcc,
     importAssetDoc: () => importAssetDoc,
     importBrokerDoc: () => importBrokerDoc,
+    importCapitalCall: () => importCapitalCall,
     importParsed: () => importParsed,
     incomeByYear: () => incomeByYear,
     investedAt: () => investedAt,
     isAtm: () => isAtm,
     isBankMirror: () => isBankMirror,
+    isBtcLike: () => isBtcLike,
     isBuiltinCategory: () => isBuiltinCategory,
     isBuiltinGroup: () => isBuiltinGroup,
     isCashDeposit: () => isCashDeposit,
+    isGenericKey: () => isGenericKey,
+    isGenericText: () => isGenericText,
     isIncomeGroup: () => isIncomeGroup,
     isIsin: () => isIsin,
+    isManual: () => isManual,
+    isTooBroad: () => isTooBroad,
     kindOfGroup: () => kindOfGroup,
     lastFx: () => lastFx,
+    loanAccrual: () => loanAccrual,
+    manualUnits: () => manualUnits,
     migratePlan: () => migratePlan,
+    missingShares: () => missingShares,
     monthSpan: () => monthSpan,
+    nameKey: () => nameKey,
     newInboxId: () => newInboxId,
+    newVaultKey: () => newVaultKey,
+    normText: () => normText,
     normalizeMerchant: () => normalizeMerchant,
     num: () => num,
     occurs: () => occurs,
     opId: () => opId,
+    openVault: () => openVault,
+    openVaultWith: () => openVaultWith,
+    parseBybitAssetChanges: () => parseBybitAssetChanges,
+    parseCapitalCall: () => parseCapitalCall,
+    parseCriptanCsv: () => parseCriptanCsv,
+    parseCriptanInvestaxes: () => parseCriptanInvestaxes,
     parseCsv: () => parseCsv,
+    parseDegiroAccount: () => parseDegiroAccount,
     parseDegiroTransactions: () => parseDegiroTransactions,
     parseIbkrTransactions: () => parseIbkrTransactions,
     parseIngCardRows: () => parseIngCardRows,
@@ -91,38 +139,63 @@ var FinCore = (() => {
     parseIngPdfLines: () => parseIngPdfLines,
     parseIngSheet: () => parseIngSheet,
     parseIngXlsRows: () => parseIngXlsRows,
+    parseMyInvestorFiscal: () => parseMyInvestorFiscal,
     parsePensionPdf: () => parsePensionPdf,
-    perYear: () => perYear,
+    parseTradeRepublicCsv: () => parseTradeRepublicCsv,
     periodReturn: () => periodReturn,
     pickAvMatch: () => pickAvMatch,
+    planAt: () => planAt,
+    planAuto: () => planAuto,
     planned: () => planned,
     portfolioSeries: () => portfolioSeries,
     position: () => position,
     priceAt: () => priceAt,
+    priceBrokerCrypto: () => priceBrokerCrypto,
+    priceHistDays: () => priceHistDays,
     pullInbox: () => pullInbox,
     pushInbox: () => pushInbox,
     readInbox: () => readInbox,
+    refreshLoans: () => refreshLoans,
     refreshQuotes: () => refreshQuotes,
+    refreshWallet: () => refreshWallet,
     refreshYahoo: () => refreshYahoo,
     removeAsset: () => removeAsset,
     removeBroker: () => removeBroker,
+    removeBrokerManual: () => removeBrokerManual,
     removeCash: () => removeCash,
+    removeManualTx: () => removeManualTx,
     removePlanItem: () => removePlanItem,
+    removeWallet: () => removeWallet,
+    removeWalletSwap: () => removeWalletSwap,
     renameCategory: () => renameCategory,
     resolveAsset: () => resolveAsset,
+    ruleMatches: () => ruleMatches,
+    sameRule: () => sameRule,
+    sealVault: () => sealVault,
     setAccount: () => setAccount,
     setBrokerPrice: () => setBrokerPrice,
+    setCombine: () => setCombine,
+    setPlanCell: () => setPlanCell,
+    setPlanYear: () => setPlanYear,
+    settleLoan: () => settleLoan,
     shiftMonth: () => shiftMonth,
     similarityKey: () => similarityKey,
     splitParty: () => splitParty,
+    suggestRule: () => suggestRule,
     twrSeries: () => twrSeries,
     txId: () => txId,
     unitsAt: () => unitsAt,
+    unitsHeld: () => unitsHeld,
     updatePlanItem: () => updatePlanItem,
     validateStore: () => validateStore,
+    vaultName: () => vaultName,
+    walletCost: () => walletCost,
+    walletPools: () => walletPools,
+    walletsValue: () => walletsValue,
     xirr: () => xirr,
     yahooChart: () => yahooChart,
-    yahooSearch: () => yahooSearch
+    yahooSearch: () => yahooSearch,
+    yearsBetween: () => yearsBetween
   });
 
   // src/core/parsers.ts
@@ -295,9 +368,9 @@ var FinCore = (() => {
     const seen = /* @__PURE__ */ new Map();
     const txs = body.map((r, i) => {
       const date = toIso(r[cDate]), amount = Number(r[cAmt]), description = String(r[cDesc]).replace(/\s+$/, "");
-      const base = [date, Math.round(amount * 100), description.replace(/\s+/g, " ")].join("|");
-      const n2 = (seen.get(base) ?? 0) + 1;
-      seen.set(base, n2);
+      const base2 = [date, Math.round(amount * 100), description.replace(/\s+/g, " ")].join("|");
+      const n2 = (seen.get(base2) ?? 0) + 1;
+      seen.set(base2, n2);
       return {
         id: txId(key2, date, amount, null, description.replace(/\s+/g, " ") + "#" + n2),
         iban: key2,
@@ -516,6 +589,51 @@ var FinCore = (() => {
     if (t.counterparty) return { field: "counterparty", value: t.counterparty };
     return { field: "merchant", value: t.merchant };
   }
+  var normText = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+  var isGenericText = (v) => /^(TRANSFERENCIA|BIZUM|TRASPASO|TRANSF|PAGO|RECIBO|INGRESO|ABONO|CARGO|ADEUDO)( (BIZUM|EMITIDA|RECIBIDA|EMITIDO|RECIBIDO|ENVIADO|INMEDIATA|SEPA|PERIODICA|PERIODICO|TARJETA|A|DE|EN))*$/.test(normText(v.replace(/\(.*$/, "")));
+  var isGenericKey = (c) => c.field === "merchant" && isGenericText(c.value);
+  var isTransferTx = (t) => /^(BIZUM|TRANSFERENCIA)/i.test(t.description);
+  var STOP = new Set("ENERO FEBRERO MARZO ABRIL MAYO JUNIO JULIO AGOSTO SEPTIEMBRE OCTUBRE NOVIEMBRE DICIEMBRE ENE FEB MAR ABR MAY JUN JUL AGO SEP SEPT OCT NOV DIC PARA POR DEL LOS LAS UNA CON MES PAGO CONCEPTO SIN".split(" "));
+  function conceptWords(t) {
+    const par = t.description.match(/\(([^)]*)\)/)?.[1];
+    return normText(t.concept || (t.counterparty ? "" : par ?? "")).split(" ").filter((w) => w.length > 2 && !/\d/.test(w) && !STOP.has(w));
+  }
+  function ruleMatches(r, t) {
+    if (!(r.field === "merchant" ? r.value === t.merchant : r.field === "counterparty" ? r.value === t.counterparty : normText(t.description).includes(normText(r.value)))) return false;
+    if (r.sign && r.sign === "in" !== t.amount > 0) return false;
+    if (r.concept && !normText(t.description).includes(normText(r.concept))) return false;
+    const a = Math.abs(t.amount);
+    if (r.min != null && a < r.min - 5e-3 || r.max != null && a > r.max + 5e-3) return false;
+    return !r.except?.includes(t.id);
+  }
+  var isTooBroad = (r) => isGenericKey(r) && !r.concept && r.min == null && r.max == null;
+  var sameRule = (a, b) => a.field === b.field && a.value === b.value && a.sign === b.sign && normText(a.concept ?? "") === normText(b.concept ?? "") && a.min === b.min && a.max === b.max;
+  function suggestRule(t) {
+    const k = similarityKey(t);
+    if (!isTransferTx(t) && !isGenericKey(k)) return k;
+    const r = { ...k, sign: t.amount > 0 ? "in" : "out" }, up = normText(t.description), ws = conceptWords(t);
+    let best = "";
+    for (let i = 0; i < ws.length; i++) for (let j = i + 1; j <= ws.length; j++) {
+      const x = ws.slice(i, j).join(" ");
+      if (x.length > best.length && up.includes(x)) best = x;
+    }
+    if (best) return { ...r, concept: best };
+    const a = Math.abs(t.amount);
+    return { ...r, min: Math.floor(a * 95) / 100, max: Math.ceil(a * 105) / 100 };
+  }
+  function findSimilar(all, cond, seed) {
+    const ws = seed ? conceptWords(seed).filter((w) => w.length > 3) : normText(cond.concept ?? "").split(" ").filter((w) => w.length > 3), a = seed ? Math.abs(seed.amount) : null, gen = isGenericKey(cond);
+    const out = [];
+    for (const t of all) {
+      if (t.id === seed?.id || /^TRASPASO/i.test(t.description)) continue;
+      const exact = ruleMatches({ ...cond, except: void 0 }, t), k = similarityKey(t), d = a ? Math.abs(Math.abs(t.amount) - a) / a : 0;
+      const near = exact || k.field === cond.field && k.value === cond.value || ws.length > 0 && ws.some((w) => conceptWords(t).includes(w)) || gen && isTransferTx(t) && d <= 0.05 && Math.sign(t.amount) === Math.sign(seed?.amount ?? -1);
+      if (near) out.push({ tx: t, exact, d });
+    }
+    out.sort((x, y) => Number(y.exact) - Number(x.exact) || (gen ? x.d - y.d : 0) || y.tx.date.localeCompare(x.tx.date));
+    const ex = out.filter((x) => x.exact).length;
+    return out.slice(0, ex + 300);
+  }
   function categorize(raw, accounts, rules = [], overrides = {}, groups = []) {
     const acc = new Map(accounts.map((o) => [o.iban, o]));
     const out = raw.map((t) => {
@@ -582,8 +700,10 @@ var FinCore = (() => {
       const e = cand.sort((x, y) => has(y) - has(x) || y.date.localeCompare(x.date) || Math.abs(y.amount) - Math.abs(x.amount))[0];
       if (e) Object.assign(b, { group: e.group, category: e.category, linkedTo: e.id, confidence: Math.max(b.confidence, 0.85), flag: `Compensa \xAB${e.merchant}\xBB (${e.amount.toFixed(2)} \u20AC) del ${e.date.slice(8)}/${e.date.slice(5, 7)}` });
     }
+    const size = (r) => Number(!!r.concept) * 2 + Number(r.min != null || r.max != null) * 2 + Number(!!r.sign);
+    const active = rules.filter((r) => !isTooBroad(r)).sort((a, b) => size(b) - size(a) || b.created.localeCompare(a.created));
     for (const c of out) {
-      const r = rules.find((u) => u.field === "merchant" && u.value === c.merchant || u.field === "counterparty" && u.value === c.counterparty || u.field === "text" && c.description.toUpperCase().includes(u.value.toUpperCase()));
+      const r = active.find((u) => ruleMatches(u, c));
       if (r) apply(c, r.group, r.category, r.scope, "tu regla", 1, groups);
       const o = overrides[c.id];
       if (o) {
@@ -625,13 +745,17 @@ var FinCore = (() => {
       prices: [],
       brokers: [],
       taxonomy: {},
+      combine: {},
+      wallets: [],
+      walletCost: null,
+      walletOps: [],
       accounts: [{ iban: CASH, name: "Efectivo", scope: "personal", kind: "cash", role: "Gastos en efectivo apuntados a mano" }]
     };
   }
   function validateStore(x) {
     if (!x || x.app !== "finanzas" || !Array.isArray(x.raw) || !Array.isArray(x.accounts)) throw new Error("El archivo no es una copia de Finanzas.");
     const e = emptyStore();
-    return { ...e, ...x, groups: Array.isArray(x.groups) ? x.groups : [], categories: Array.isArray(x.categories) ? x.categories : [], rules: x.rules ?? [], overrides: x.overrides ?? {}, balances: x.balances ?? {}, imports: x.imports ?? [], plan: migratePlan(x.plan), assets: Array.isArray(x.assets) ? x.assets : [], ops: Array.isArray(x.ops) ? x.ops : [], prices: Array.isArray(x.prices) ? x.prices : [], brokers: Array.isArray(x.brokers) ? x.brokers : [], taxonomy: x.taxonomy && typeof x.taxonomy === "object" ? x.taxonomy : {} };
+    return { ...e, ...x, groups: Array.isArray(x.groups) ? x.groups : [], categories: Array.isArray(x.categories) ? x.categories : [], rules: x.rules ?? [], overrides: x.overrides ?? {}, balances: x.balances ?? {}, imports: x.imports ?? [], plan: migratePlan(x.plan), assets: Array.isArray(x.assets) ? x.assets : [], ops: Array.isArray(x.ops) ? x.ops : [], prices: Array.isArray(x.prices) ? x.prices : [], brokers: Array.isArray(x.brokers) ? x.brokers : [], taxonomy: x.taxonomy && typeof x.taxonomy === "object" ? x.taxonomy : {}, combine: x.combine && typeof x.combine === "object" ? x.combine : {}, wallets: Array.isArray(x.wallets) ? x.wallets : [], walletCost: typeof x.walletCost === "number" ? x.walletCost : null, walletOps: Array.isArray(x.walletOps) ? x.walletOps : [] };
   }
   function importParsed(s, p, fileName, now = (/* @__PURE__ */ new Date()).toISOString()) {
     const have = new Set(s.raw.map((t) => t.id));
@@ -726,39 +850,43 @@ var FinCore = (() => {
     return t;
   }
   function correct(s, tx, group, category, scope, similar) {
-    s.overrides[tx.id] = { ...s.overrides[tx.id] ?? {}, group, category, scope };
-    let n2 = 1;
-    if (similar) {
-      const key2 = similarityKey(tx);
-      s.rules = s.rules.filter((r) => !(r.field === key2.field && r.value === key2.value));
-      s.rules.push({ id: hash(key2.field + key2.value), ...key2, group, category, scope, created: (/* @__PURE__ */ new Date()).toISOString() });
-      n2 = derive(s).filter((t) => (key2.field === "merchant" ? t.merchant : t.counterparty) === key2.value).length;
-    }
-    s.updated = (/* @__PURE__ */ new Date()).toISOString();
-    return n2;
+    if (!similar) return applyCategory(s, [tx], group, category, scope).moved;
+    const cond = suggestRule(tx), all = derive(s), hit = all.filter((t) => t.id === tx.id || ruleMatches(cond, t));
+    return applyCategory(s, hit, group, category, scope, cond).moved;
   }
-  function correctMany(s, txs, group, category, scope, similar) {
-    const keys = /* @__PURE__ */ new Map();
-    for (const tx of txs) {
-      const prev = s.overrides[tx.id] ?? {};
-      s.overrides[tx.id] = { ...prev, group, category, scope: scope ?? prev.scope };
-      if (similar) {
-        const k = similarityKey(tx);
-        if (k.value) keys.set(k.field + "|" + k.value, k);
-      }
-    }
-    for (const k of keys.values()) {
-      s.rules = s.rules.filter((r) => !(r.field === k.field && r.value === k.value));
-      s.rules.push({ id: hash(k.field + k.value), ...k, group, category, scope, created: (/* @__PURE__ */ new Date()).toISOString() });
+  function applyCategory(s, txs, group, category, scope, cond) {
+    let kept = 0;
+    const ids = new Set(txs.map((t) => t.id));
+    if (cond) kept = putRule(s, cond, ids, group, category, scope);
+    for (const t of txs) {
+      const prev = s.overrides[t.id] ?? {};
+      s.overrides[t.id] = { ...prev, group, category, scope: scope ?? prev.scope };
     }
     s.updated = (/* @__PURE__ */ new Date()).toISOString();
-    if (!similar) return { moved: txs.length, rules: 0 };
-    const set = new Set([...keys.values()].map((k) => k.field + "|" + k.value));
-    const moved = derive(s).filter((t) => {
-      const k = similarityKey(t);
-      return set.has(k.field + "|" + k.value);
-    }).length;
-    return { moved: Math.max(moved, txs.length), rules: keys.size };
+    return { moved: txs.length, kept };
+  }
+  function putRule(s, cond, ids, group, category, scope) {
+    const out = derive(s).filter((t) => !ids.has(t.id) && ruleMatches({ ...cond, except: void 0 }, t) && !(t.group === group && t.category === category)), except = out.map((t) => t.id);
+    for (const t of out) if (t.origin === "tu regla" && t.category) s.overrides[t.id] = { group: t.group, category: t.category, scope: t.scope };
+    s.rules = s.rules.filter((r) => !sameRule(r, cond));
+    const c = { field: cond.field, value: cond.value };
+    if (cond.sign) c.sign = cond.sign;
+    if (cond.concept?.trim()) c.concept = cond.concept.trim();
+    if (cond.min != null) c.min = cond.min;
+    if (cond.max != null) c.max = cond.max;
+    if (except.length) c.except = except;
+    s.rules.push({ id: hash(JSON.stringify([c.field, c.value, c.sign, c.concept, c.min, c.max])), ...c, group, category, scope, created: (/* @__PURE__ */ new Date()).toISOString() });
+    return except.length;
+  }
+  function correctMany(s, txs, group, category, scope, remember) {
+    const conds = [], ids = new Set(txs.map((t) => t.id));
+    if (remember) for (const t of txs) {
+      const c = suggestRule(t);
+      if (!isGenericKey(c) && !conds.some((x) => sameRule(x, c))) conds.push(c);
+    }
+    for (const c of conds) putRule(s, c, ids, group, category, scope);
+    applyCategory(s, txs, group, category, scope);
+    return { moved: txs.length, rules: conds.length };
   }
   function setAccount(s, iban, patch) {
     const a = s.accounts.find((x) => x.iban === iban);
@@ -813,8 +941,8 @@ var FinCore = (() => {
     s.updated = (/* @__PURE__ */ new Date()).toISOString();
     return n2;
   }
-  var FREQ_LABEL = { monthly: "Mensual", quarterly: "Trimestral", semiannual: "Semestral", annual: "Anual", once: "Puntual" };
-  var STEP = { monthly: 1, quarterly: 3, semiannual: 6, annual: 12, once: 0 };
+  var FREQ_LABEL = { monthly: "Mensual", quarterly: "Trimestral", semiannual: "Semestral", annual: "Anual", once: "Puntual", manual: "A mano, mes a mes" };
+  var STEP = { monthly: 1, quarterly: 3, semiannual: 6, annual: 12, once: 0, manual: 0 };
   function migratePlan(p) {
     if (p && Array.isArray(p.items)) return { items: p.items };
     const items = [];
@@ -829,37 +957,84 @@ var FinCore = (() => {
   function newItem(x) {
     return { id: hash(JSON.stringify(x) + Math.random()), ...x };
   }
+  var r2 = (n2) => Math.round(n2 * 100) / 100;
   function occurs(it, ym) {
-    const m = Number(ym.slice(5));
+    if (it.freq === "manual") return false;
     if (it.freq === "once") return it.once === ym;
-    return ((m - it.month) % STEP[it.freq] + 12) % 12 % STEP[it.freq] === 0;
+    return ((Number(ym.slice(5)) - it.month) % STEP[it.freq] + 12) % 12 % STEP[it.freq] === 0;
   }
+  function planAuto(it, ym) {
+    if (it.from && ym < it.from || it.to && ym > it.to) return 0;
+    const r = it.prev?.find((p) => ym <= p.until) ?? it;
+    return occurs(r, ym) ? r.amount : 0;
+  }
+  var planAt = (it, ym) => it.cells?.[ym] ?? planAuto(it, ym);
   function planned(items, months, filter = () => true) {
     let t = 0;
-    for (const it of items) if (filter(it)) {
-      for (const m of months) if (occurs(it, m)) t += it.amount;
-    }
-    return Math.round(t * 100) / 100;
+    for (const it of items) if (filter(it)) for (const m of months) t += planAt(it, m);
+    return r2(t);
   }
-  var perYear = (it) => it.freq === "once" ? it.amount : it.amount * (12 / STEP[it.freq]);
-  function addPlanItem(s, x) {
+  var okMonth = (m) => !m || /^\d{4}-\d{2}$/.test(m);
+  function checkItem(x) {
     if (!x.name?.trim()) throw new Error("Pon un nombre a la partida.");
-    if (!(x.amount > 0)) throw new Error("El importe debe ser mayor que cero.");
+    if (x.freq !== "manual" && !(x.amount > 0)) throw new Error("El importe debe ser mayor que cero.");
     if (!(x.month >= 1 && x.month <= 12)) throw new Error("Mes no v\xE1lido.");
     if (x.freq === "once" && !/^\d{4}-\d{2}$/.test(x.once ?? "")) throw new Error("Indica el mes de la partida puntual.");
-    const it = newItem({ ...x, name: x.name.trim(), amount: Math.round(x.amount * 100) / 100 });
+    if (!okMonth(x.from) || !okMonth(x.to)) throw new Error("Mes de inicio o de fin no v\xE1lido.");
+    if (x.from && x.to && x.to < x.from) throw new Error("El mes de fin es anterior al de inicio.");
+  }
+  function addPlanItem(s, x) {
+    checkItem(x);
+    const it = newItem({ ...x, name: x.name.trim(), amount: r2(x.amount || 0) });
     s.plan.items.push(it);
     s.updated = (/* @__PURE__ */ new Date()).toISOString();
     return it;
   }
-  function updatePlanItem(s, id, patch) {
+  function updatePlanItem(s, id, patch, since) {
     const it = s.plan.items.find((x) => x.id === id);
     if (!it) throw new Error("Partida no encontrada.");
-    const next = { ...it, ...patch };
-    if (!(next.amount > 0)) throw new Error("El importe debe ser mayor que cero.");
-    if (!next.name?.trim()) throw new Error("Pon un nombre a la partida.");
+    const next = { ...it, ...patch, amount: r2(patch.amount ?? it.amount) };
+    checkItem(next);
+    const ruleChanged = next.amount !== it.amount || next.freq !== it.freq || next.month !== it.month || next.once !== it.once;
+    if (ruleChanged && since) {
+      const until = shiftMonth(since, -1), old = (it.prev ?? []).filter((p) => p.until < until);
+      const was = (it.prev ?? []).find((p) => until <= p.until) ?? it;
+      next.prev = [...old, { until, amount: was.amount, freq: was.freq, month: was.month, ...was.once ? { once: was.once } : {} }];
+    }
     Object.assign(it, next);
     s.updated = (/* @__PURE__ */ new Date()).toISOString();
+  }
+  function setPlanCell(s, id, ym, v) {
+    const it = s.plan.items.find((x) => x.id === id);
+    if (!it) throw new Error("Partida no encontrada.");
+    if (v != null && !(v >= 0)) throw new Error("Importe no v\xE1lido.");
+    const cells = { ...it.cells ?? {} };
+    if (v == null || r2(v) === planAuto(it, ym)) delete cells[ym];
+    else cells[ym] = r2(v);
+    if (Object.keys(cells).length) it.cells = cells;
+    else delete it.cells;
+    s.updated = (/* @__PURE__ */ new Date()).toISOString();
+  }
+  var yearMonths = (y) => monthSpan(y + "-01", y + "-12");
+  function fillPlanRight(s, id, ym) {
+    const it = s.plan.items.find((x) => x.id === id), v = planAt(it, ym);
+    for (const m of yearMonths(ym.slice(0, 4))) if (m > ym) setPlanCell(s, id, m, v);
+  }
+  function copyPlanYear(s, from, to, pct = 0) {
+    for (const it of s.plan.items) {
+      if (it.freq === "once") continue;
+      for (const m of yearMonths(from)) setPlanCell(s, it.id, to + m.slice(4), r2(planAt(it, m) * (1 + pct)));
+    }
+  }
+  function clearPlanYear(s, y) {
+    for (const it of s.plan.items) for (const m of yearMonths(y)) setPlanCell(s, it.id, m, 0);
+  }
+  function setPlanYear(s, y, rows) {
+    clearPlanYear(s, y);
+    for (const r of rows) {
+      const it = s.plan.items.find((i) => i.kind === r.kind && i.group === r.group && i.category === r.category) ?? addPlanItem(s, { name: r.name, kind: r.kind, group: r.group, category: r.category, amount: 0, freq: "manual", month: 1 });
+      yearMonths(y).forEach((m, i) => setPlanCell(s, it.id, m, Math.max(0, r.values[i] || 0)));
+    }
   }
   function removePlanItem(s, id) {
     s.plan.items = s.plan.items.filter((x) => x.id !== id);
@@ -884,6 +1059,59 @@ var FinCore = (() => {
     const t = y * 12 + (m - 1) + n2;
     return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, "0")}`;
   };
+
+  // src/core/vault.ts
+  var enc = new TextEncoder();
+  var dec = new TextDecoder();
+  var ITER = 6e5;
+  var b64 = (u) => {
+    let s = "";
+    for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768));
+    return btoa(s);
+  };
+  var unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  async function derive2(pass, salt, iter) {
+    if (!globalThis.crypto?.subtle) throw new Error("Este navegador no permite cifrar en esta p\xE1gina.");
+    const k = await crypto.subtle.importKey("raw", enc.encode(pass.normalize("NFC")), "PBKDF2", false, ["deriveKey"]);
+    return { key: await crypto.subtle.deriveKey({ name: "PBKDF2", salt: unb64(salt), iterations: iter, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]), salt, iter };
+  }
+  var MIN_PASS = 8;
+  async function newVaultKey(pass) {
+    if (pass.length < MIN_PASS) throw new Error(`La contrase\xF1a debe tener al menos ${MIN_PASS} caracteres.`);
+    return derive2(pass, b64(crypto.getRandomValues(new Uint8Array(16))), ITER);
+  }
+  async function sealVault(json, k, name) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k.key, enc.encode(json)));
+    return JSON.stringify({ app: "finanzas-cifrado", v: 1, name, salt: k.salt, iter: k.iter, iv: b64(iv), data: b64(ct) });
+  }
+  function vaultName(txt) {
+    if (!txt.slice(0, 200).includes("finanzas-cifrado")) return null;
+    try {
+      const o = JSON.parse(txt);
+      return o?.app === "finanzas-cifrado" ? String(o.name ?? "") : null;
+    } catch {
+      return null;
+    }
+  }
+  async function openVault(txt, pass) {
+    const o = JSON.parse(txt);
+    if (o?.app !== "finanzas-cifrado") throw new Error("El archivo no es una cartera cifrada.");
+    if (o.v !== 1) throw new Error("Esta cartera se guard\xF3 con una versi\xF3n m\xE1s nueva de la app.");
+    const key2 = await derive2(pass, o.salt, Math.min(Number(o.iter) || ITER, 5e6));
+    let buf;
+    try {
+      buf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(o.iv) }, key2.key, unb64(o.data));
+    } catch {
+      throw new Error("Contrase\xF1a incorrecta.");
+    }
+    return { json: dec.decode(buf), key: key2, name: String(o.name ?? "") };
+  }
+  async function openVaultWith(txt, key2) {
+    const o = JSON.parse(txt);
+    if (o?.app !== "finanzas-cifrado" || o.salt !== key2.salt) throw new Error("Contrase\xF1a incorrecta.");
+    return { json: dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(o.iv) }, key2.key, unb64(o.data))), key: key2, name: String(o.name ?? "") };
+  }
 
   // src/core/assets.ts
   var ASSET_KIND_LABEL = { pension: "Plan de pensiones", fund: "Fondo de inversi\xF3n", stock: "Acciones", etf: "ETF", crypto: "Cripto", pe: "Capital privado", loan: "Pr\xE9stamo concedido", other: "Otro" };
@@ -1062,7 +1290,7 @@ var FinCore = (() => {
     }
     return out.filter((r) => r.some((x) => x.trim() !== ""));
   }
-  var ORD = { deposit: 0, buy: 1, sell: 2 };
+  var ORD = { split: -1, deposit: 0, buy: 1, sell: 2 };
   var byDay = (a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? "") || (ORD[a.type] ?? 3) - (ORD[b.type] ?? 3);
   var n = (x) => x == null || x.trim() === "" || x.trim() === "-" ? 0 : Number(x);
   var isIsin = (x) => /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(x);
@@ -1129,7 +1357,7 @@ var FinCore = (() => {
     const C = { date: col("Date"), acc: col("Account"), desc: col("Description"), type: col("Transaction Type"), sym: col("Symbol"), qty: col("Quantity"), price: col("Price"), pccy: col("Price Currency"), gross: col("Gross Amount"), comm: col("Commission"), net: col("Net Amount"), fx: col("Exchange Rate") };
     if (C.date < 0 || C.net < 0 || C.type < 0) throw new Error("Faltan columnas en el historial de IBKR.");
     const summ = (k) => rows.find((r) => r[0] === "Summary" && r[1] === "Data" && r[2] === k)?.[3];
-    const base = summ("Divisa base") ?? summ("Base Currency") ?? "EUR";
+    const base2 = summ("Divisa base") ?? summ("Base Currency") ?? "EUR";
     const cashEnd = summ("Efectivo final") ?? summ("Ending Cash");
     const seen = /* @__PURE__ */ new Map();
     let account = "";
@@ -1158,7 +1386,7 @@ var FinCore = (() => {
         name: type === "buy" || type === "sell" ? desc : "",
         qty,
         price: type === "buy" || type === "sell" ? n(r[C.price]) : 0,
-        ccy: (r[C.pccy] ?? "").trim().replace("-", "") || base,
+        ccy: (r[C.pccy] ?? "").trim().replace("-", "") || base2,
         amount: net,
         commission: n(r[C.comm]),
         fx: n(r[C.fx]) || 1,
@@ -1166,17 +1394,29 @@ var FinCore = (() => {
       });
     }
     txs.sort(byDay);
-    return { broker: "Interactive Brokers", account, base, from: txs[0]?.date ?? "", to: txs.at(-1)?.date ?? "", cashEnd: cashEnd != null ? Number(cashEnd) : null, txs };
+    return { broker: "Interactive Brokers", account, base: base2, from: txs[0]?.date ?? "", to: txs.at(-1)?.date ?? "", cashEnd: cashEnd != null ? Number(cashEnd) : null, txs };
   }
   function importBrokerDoc(s, d) {
+    var _a, _b;
     let b = s.brokers.find((x) => x.name === d.broker && x.account === d.account);
     if (!b) {
       b = { id: "br" + hash(d.broker + d.account), name: d.broker, account: d.account, base: d.base, cash: null, txs: [], prices: {}, names: {} };
       s.brokers.push(b);
     }
+    let replaced = 0;
+    if (d.src === "csv") {
+      const n2 = b.txs.length;
+      b.txs = b.txs.filter((t) => t.manual || t.src === "csv" || t.date > d.to);
+      replaced = n2 - b.txs.length;
+    }
+    const csvTo = b.txs.filter((t) => t.src === "csv").reduce((m, t) => t.date > m ? t.date : m, "");
     const have = new Set(b.txs.map((t) => t.id));
     let added = 0, dup = 0;
     for (const t of d.txs) {
+      if (d.src !== "csv" && csvTo && t.date <= csvTo) {
+        dup++;
+        continue;
+      }
       if (have.has(t.id)) {
         dup++;
         continue;
@@ -1187,9 +1427,25 @@ var FinCore = (() => {
       if (t.name && t.symbol) b.names[t.symbol] = t.name;
     }
     b.txs.sort(byDay);
+    if (d.kind) b.kind = d.kind;
+    const val = [...d.prices ?? [], ...(d.holdings ?? []).filter((h) => h.qty > 0).map((h) => ({ symbol: h.symbol, date: d.to, price: h.value / h.qty, ccy: d.base }))];
+    for (const p of val) {
+      ((_a = b.priceHist ?? (b.priceHist = {}))[_b = p.symbol] ?? (_a[_b] = {}))[p.date] = { price: p.price, fx: 1 };
+      if (!b.prices[p.symbol] || b.prices[p.symbol].date <= p.date) b.prices[p.symbol] = { date: p.date, price: p.price, ccy: p.ccy, fx: 1, source: "posiciones" };
+    }
     if (d.cashEnd != null && (!b.cash || d.to >= b.cash.date)) b.cash = { date: d.to, amount: Math.round(d.cashEnd * 100) / 100 };
     const sumNet = Math.round(b.txs.reduce((a, t) => a + t.amount, 0) * 100) / 100;
-    return { broker: b, added, duplicates: dup, cashCheck: b.cash ? Math.abs(sumNet - b.cash.amount) < 0.05 : null, sumNet };
+    return { broker: b, added, duplicates: dup, replaced, cashCheck: b.cash ? Math.abs(sumNet - b.cash.amount) < 0.05 : null, sumNet };
+  }
+  function unitsHeld(b, sym, d = "9999-12-31") {
+    let q = 0;
+    for (const x of b.txs) {
+      if (x.date > d) break;
+      if (x.symbol !== sym) continue;
+      if (x.type === "buy" || x.type === "sell") q += x.qty;
+      else if (x.type === "split") q *= x.qty;
+    }
+    return q;
   }
   function lastFx(b, ccy) {
     if (ccy === b.base) return 1;
@@ -1202,13 +1458,25 @@ var FinCore = (() => {
       return years[_a = d.slice(0, 4)] ?? (years[_a] = { realized: 0, gains: 0, losses: 0, lossesBlocked: 0, dividends: 0, withholdingDiv: 0, interest: 0, withholdingInt: 0, fees: 0, fx: 0, deposits: 0, withdrawals: 0 });
     };
     const last = {};
-    const heldAt = (sym, d) => b.txs.filter((x) => x.symbol === sym && x.date <= d && (x.type === "buy" || x.type === "sell")).reduce((a, x) => a + x.qty, 0);
-    const buys = (sym) => b.txs.filter((t) => t.type === "buy" && t.symbol === sym);
+    const heldAt = (sym, d) => unitsHeld(b, sym, d);
+    const buys = (sym) => b.txs.filter((t) => t.type === "buy" && t.symbol === sym && !t.xfer);
+    const xfers = [];
     for (const t of b.txs) {
       const y = Y(t.date);
       if (t.type === "buy" || t.type === "sell") last[t.symbol] = { price: t.price, date: t.date, ccy: t.ccy, fx: t.fx };
-      if (t.type === "buy") (lots.get(t.symbol) ?? lots.set(t.symbol, []).get(t.symbol)).push({ date: t.date, qty: t.qty, cost: -t.amount, costNative: t.qty * t.price });
-      else if (t.type === "sell") {
+      if (t.type === "split") {
+        for (const l of lots.get(t.symbol) ?? []) l.qty *= t.qty;
+        if (last[t.symbol]) last[t.symbol] = { ...last[t.symbol], price: last[t.symbol].price / t.qty };
+        continue;
+      }
+      if (t.type === "buy") {
+        const c = t.xfer ? t.qty * t.price * (t.fx || 1) : -t.amount;
+        (lots.get(t.symbol) ?? lots.set(t.symbol, []).get(t.symbol)).push({ date: t.date, qty: t.qty, cost: c, costNative: t.qty * t.price });
+        if (t.xfer) {
+          xfers.push({ date: t.date, amount: c, symbol: t.symbol, qty: t.qty });
+          y.deposits += c;
+        }
+      } else if (t.type === "sell") {
         let left = -t.qty, cost = 0;
         const L = lots.get(t.symbol) ?? [];
         while (left > 1e-9 && L.length) {
@@ -1219,6 +1487,11 @@ var FinCore = (() => {
           l.qty -= q;
           left -= q;
           if (l.qty < 1e-9) L.shift();
+        }
+        if (t.xfer) {
+          xfers.push({ date: t.date, amount: -cost, symbol: t.symbol, qty: t.qty });
+          y.withdrawals -= cost;
+          continue;
         }
         const gain = t.amount - cost;
         const d0 = new Date(t.date);
@@ -1254,19 +1527,21 @@ var FinCore = (() => {
       const lp = last[sym], mp = b.prices[sym], useM = mp && (!lp || mp.date >= lp.date);
       const price = useM ? mp.price : lp.price, ccy = useM ? mp.ccy : lp.ccy, fx = useM ? mp.fx : ccy === b.base ? 1 : lastFx(b, ccy);
       const value2 = qty * price * fx;
-      open.push({ symbol: sym, name: b.names[sym] ?? sym, ccy, qty, cost, avgNative: costN / qty, price, priceDate: useM ? mp.date : lp.date, priceSource: useM ? mp.source : "operaci\xF3n", fx, value: value2, gain: value2 - cost, gainPct: cost ? (value2 - cost) / cost : 0 });
+      open.push({ symbol: sym, name: b.names[sym] ?? b.txs.find((t) => t.symbol === sym && t.name)?.name ?? sym, ccy, qty, cost, avgNative: costN / qty, price, priceDate: useM ? mp.date : lp.date, priceSource: useM ? mp.source : "operaci\xF3n", fx, value: value2, gain: value2 - cost, gainPct: cost ? (value2 - cost) / cost : 0 });
     }
     open.sort((a, x) => x.value - a.value);
     const cashKnown = b.cash != null || b.txs.some((t) => t.type === "deposit" || t.type === "withdrawal");
-    const cash = !cashKnown ? 0 : b.cash?.amount ?? Math.round(b.txs.reduce((a, t) => a + t.amount, 0) * 100) / 100;
-    const posValue = open.reduce((a, p) => a + p.value, 0), deposits = b.txs.filter((t) => t.type === "deposit").reduce((a, t) => a + t.amount, 0), withdrawals = -b.txs.filter((t) => t.type === "withdrawal").reduce((a, t) => a + t.amount, 0);
+    const cash = !cashKnown ? 0 : b.cash?.amount ?? Math.round(b.txs.filter((t) => !t.xfer).reduce((a, t) => a + t.amount, 0) * 100) / 100;
+    const posValue = open.reduce((a, p) => a + p.value, 0);
+    const deposits = b.txs.filter((t) => t.type === "deposit").reduce((a, t) => a + t.amount, 0) + xfers.filter((x) => x.amount > 0).reduce((a, x) => a + x.amount, 0);
+    const withdrawals = -b.txs.filter((t) => t.type === "withdrawal").reduce((a, t) => a + t.amount, 0) - xfers.filter((x) => x.amount < 0).reduce((a, x) => a + x.amount, 0);
     const value = posValue + cash, netIn = deposits - withdrawals;
     const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
-    const flows = b.txs.filter((t) => t.type === "deposit" || t.type === "withdrawal").map((t) => ({ date: t.date, amount: -t.amount }));
+    const flows = [...b.txs.filter((t) => t.type === "deposit" || t.type === "withdrawal").map((t) => ({ date: t.date, amount: -t.amount })), ...xfers.map((x) => ({ date: x.date, amount: -x.amount }))].sort((a, x) => a.date.localeCompare(x.date));
     flows.push({ date: today, amount: value });
     const stale = open.filter((p) => (Date.parse(today) - Date.parse(p.priceDate)) / 864e5 > 7);
     const live = open.filter((p) => p.priceSource === "mercado").length;
-    return { open, realized, years, cash, cashKnown, posValue, value, deposits, withdrawals, netIn, result: cashKnown ? value - netIn : null, irr: cashKnown ? xirr(flows) : null, stale, live, cost: open.reduce((a, p) => a + p.cost, 0) };
+    return { open, realized, years, cash, cashKnown, posValue, value, deposits, withdrawals, netIn, result: cashKnown ? value - netIn : null, irr: cashKnown ? xirr(flows) : null, stale, live, cost: open.reduce((a, p) => a + p.cost, 0), xfers };
   }
   function setBrokerPrice(b, symbol, price, fx, date, ccy) {
     var _a;
@@ -1285,7 +1560,7 @@ var FinCore = (() => {
   function pickAvMatch(matches, symbol, ccy) {
     const m = (matches ?? []).map((x) => ({ code: x["1. symbol"], name: x["2. name"], region: x["4. region"], ccy: x["8. currency"], score: Number(x["9. matchScore"] ?? 0) })).filter((x) => x.code && x.ccy === ccy && (ccy !== "EUR" || EU_REGION.test(x.region)));
     if (!m.length) return null;
-    const base = (c) => c.split(".")[0].toUpperCase(), rank = (x) => (base(x.code) === symbol.toUpperCase() ? 10 : 0) + (/xetra/i.test(x.region) ? 2 : /paris|amsterdam/i.test(x.region) ? 1 : 0) + x.score;
+    const base2 = (c) => c.split(".")[0].toUpperCase(), rank = (x) => (base2(x.code) === symbol.toUpperCase() ? 10 : 0) + (/xetra/i.test(x.region) ? 2 : /paris|amsterdam/i.test(x.region) ? 1 : 0) + x.score;
     const best = m.sort((a, b) => rank(b) - rank(a))[0];
     return { provider: "alphavantage", code: best.code, name: best.name };
   }
@@ -1294,6 +1569,7 @@ var FinCore = (() => {
     var _a, _b;
     b.quoteMap ?? (b.quoteMap = {});
     const sm = brokerSummary(b), res = { updated: [], failed: [], fx: {}, at: (/* @__PURE__ */ new Date()).toISOString(), avLimit: false };
+    if (b.manual || b.kind === "crypto") return res;
     const ccys = [...new Set(sm.open.map((p) => p.ccy).filter((c) => c !== b.base))];
     for (const c of ccys) {
       try {
@@ -1390,12 +1666,669 @@ var FinCore = (() => {
     }
     return res;
   }
+  var BROKER_MANUAL_LABEL = { gift: "Entrada de t\xEDtulos: regalo, premio o promoci\xF3n", transferIn: "Entrada de t\xEDtulos: traspaso desde otro br\xF3ker", transferOut: "Salida de t\xEDtulos: traspaso a otro br\xF3ker", split: "Desdoblamiento (split)" };
+  function addBrokerManual(b, o) {
+    var _a;
+    const sym = o.symbol.trim().toUpperCase();
+    if (!sym) throw new Error("Indica el t\xEDtulo.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date)) throw new Error("Fecha no v\xE1lida.");
+    if (!(o.qty > 0)) throw new Error(o.kind === "split" ? "Indica la proporci\xF3n (por ejemplo 4 para un 4 por 1)." : "Indica la cantidad de t\xEDtulos.");
+    const ccy = o.ccy || b.txs.filter((t) => t.symbol === sym && (t.type === "buy" || t.type === "sell")).at(-1)?.ccy || b.base, fx = ccy === b.base ? 1 : lastFx(b, ccy), cost = Math.max(0, o.cost ?? 0);
+    const name = o.name || b.names[sym] || sym, k = (x) => hash([b.id, o.kind, sym, o.date, o.qty, cost, x, b.txs.length].join("|"));
+    const base2 = { date: o.date, symbol: sym, name, ccy, fx, commission: 0, manual: true, description: o.note || BROKER_MANUAL_LABEL[o.kind] };
+    let out;
+    if (o.kind === "split") out = [{ ...base2, id: k("s"), type: "split", qty: o.qty, price: 0, amount: 0 }];
+    else if (o.kind === "transferOut") {
+      const held = unitsHeld(b, sym, o.date);
+      if (o.qty > held + 1e-6) throw new Error(`En esa fecha solo ten\xEDas ${held.toLocaleString("es-ES", { maximumFractionDigits: 4 })} t\xEDtulos.`);
+      const probe = { ...base2, id: k("o"), type: "sell", qty: -o.qty, price: 0, amount: 0 };
+      const txs = [...b.txs.filter((t) => t.date <= o.date), probe].sort(byDay), r = brokerSummary({ ...b, txs }).realized.find((x) => x.date === o.date && x.symbol === sym && x.proceeds === 0 && Math.abs(x.qty - o.qty) < 1e-9);
+      const c = r?.cost ?? 0;
+      out = [{ ...probe, price: c / o.qty / fx, amount: c }, { ...base2, id: k("w"), type: "withdrawal", qty: 0, price: 0, symbol: "", amount: -c }];
+    } else {
+      const buy = { ...base2, id: k("b"), type: "buy", qty: o.qty, price: cost / o.qty / fx, amount: -cost };
+      out = [buy, { ...base2, id: k("c"), type: o.kind === "transferIn" ? "deposit" : "other", qty: 0, price: 0, symbol: "", amount: cost }];
+    }
+    b.txs.push(...out);
+    b.txs.sort(byDay);
+    if (o.name) (_a = b.names)[sym] ?? (_a[sym] = o.name);
+    return out;
+  }
+  function removeBrokerManual(b, id) {
+    const t = b.txs.find((x) => x.id === id);
+    if (!t?.manual) return;
+    const pair = b.txs.find((x) => x !== t && x.manual && x.date === t.date && !x.symbol && Math.abs(Math.abs(x.amount) - Math.abs(t.amount)) < 5e-3 && (t.type === "buy" || t.type === "sell"));
+    b.txs = b.txs.filter((x) => x !== t && x !== pair);
+  }
+  function missingShares(b) {
+    const out = [];
+    const traded = new Set(b.txs.filter((t) => t.type === "buy" || t.type === "sell").map((t) => t.symbol));
+    const symOf = (t) => traded.has(t.symbol) ? t.symbol : t.description.match(/^([A-Z0-9.]+)\(/)?.[1] ?? t.symbol;
+    const divs = b.txs.filter((t) => t.type === "dividend" && t.symbol), syms = [...new Set(divs.map(symOf))].filter((x) => traded.has(x));
+    for (const sym of syms) {
+      const days = /* @__PURE__ */ new Map();
+      divs.filter((t) => symOf(t) === sym).forEach((t) => (days.get(t.date) ?? days.set(t.date, []).get(t.date)).push(t));
+      let best = null, since = "";
+      for (const [date, ts] of days) {
+        const dps = ts.map((t) => t.description.match(/(?:USD|EUR|GBP|CHF|CAD)\s+([\d.]+)\s+(?:por acci[oó]n|per share)/i)).find(Boolean);
+        if (!dps) continue;
+        const native = ts.reduce((a, t) => a + t.amount / (t.fx || 1), 0), implied = native / Number(dps[1]);
+        const lo = new Date(Date.parse(date) - 75 * 864e5).toISOString().slice(0, 10);
+        const held = Math.max(unitsHeld(b, sym, lo), ...b.txs.filter((t) => t.symbol === sym && t.date > lo && t.date <= date).map((t) => unitsHeld(b, sym, t.date)));
+        if (!(implied > 0)) continue;
+        const missing = implied - Math.max(0, held);
+        if (missing > Math.max(0.5, implied * 0.05)) {
+          if (!since || lo < since) since = lo;
+          if (!best || date > best.date) best = { symbol: sym, name: b.names[sym] ?? sym, date, since: "", implied, held, missing };
+        }
+      }
+      if (best) best.since = since;
+      if (best && (b.txs.filter((t) => t.symbol === sym && t.manual).length === 0 || unitsHeld(b, sym, best.date) + 0.5 < best.implied)) out.push(best);
+    }
+    return out;
+  }
+  function closedSymbols(b) {
+    const syms = [...new Set(b.txs.filter((t) => t.type === "buy" || t.type === "sell").map((t) => t.symbol))];
+    return syms.filter((s) => unitsHeld(b, s) <= 1e-6).map((s) => {
+      const ts = b.txs.filter((t) => t.symbol === s && (t.type === "buy" || t.type === "sell"));
+      return { symbol: s, name: b.names[s] ?? ts.find((t) => t.name)?.name ?? s, ccy: ts.at(-1).ccy, first: ts[0].date, last: ts.at(-1).date };
+    }).sort((a, x) => x.last.localeCompare(a.last));
+  }
+  function priceHistDays(b, sym) {
+    return Object.keys(b.priceHist?.[sym] ?? {}).length;
+  }
+
+  // src/core/manual.ts
+  var MANUAL_KIND_LABEL = { loan: "Pr\xE9stamo concedido", pe: "Capital privado", property: "Inmueble", deposit: "Dep\xF3sito", other: "Otra inversi\xF3n" };
+  var MANUAL_MOVE_LABEL = { aport: "Aportaci\xF3n", income: "Intereses o rendimiento cobrado", return: "Devoluci\xF3n de capital / venta", value: "Valoraci\xF3n" };
+  var SYM = "M";
+  var r22 = (x) => Math.round(x * 100) / 100;
+  function isManual(b) {
+    return !!b.manual;
+  }
+  function manualUnits(b, date = "9999-12-31") {
+    return b.txs.filter((t) => t.symbol === SYM && t.date <= date).reduce((a, t) => a + t.qty, 0);
+  }
+  function addManualInvestment(s, name, kind, note = "") {
+    const nm = name.trim();
+    if (!nm) throw new Error("Pon un nombre a la inversi\xF3n.");
+    if (s.brokers.some((b2) => b2.name.toLowerCase() === nm.toLowerCase())) throw new Error(`Ya hay una inversi\xF3n o br\xF3ker llamado \xAB${nm}\xBB.`);
+    const b = { id: "mn" + hash(nm + Date.now()), name: nm, account: "Manual", base: "EUR", cash: null, txs: [], prices: {}, names: { [SYM]: nm }, manual: { kind, note } };
+    s.brokers.push(b);
+    return b;
+  }
+  function addManualMove(b, type, date, amount, note = "") {
+    if (!isManual(b)) throw new Error("Solo en inversiones manuales.");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("Fecha no v\xE1lida.");
+    if (!(amount > 0)) throw new Error("El importe tiene que ser mayor que cero.");
+    const k = (t) => hash([b.id, type, date, amount, note, t, b.txs.length].join("|"));
+    const mk2 = (t) => ({ id: k(t.type), date, type: "other", symbol: "", name: "", qty: 0, price: 0, ccy: "EUR", amount: 0, commission: 0, fx: 1, description: note || MANUAL_MOVE_LABEL[type], ...t });
+    let out = [];
+    if (type === "aport") out = [mk2({ type: "deposit", amount }), mk2({ type: "buy", symbol: SYM, name: b.name, qty: amount, price: 1, amount: -amount })];
+    else if (type === "income") out = [mk2({ type: "interest", amount }), mk2({ type: "withdrawal", amount: -amount })];
+    else if (type === "return") {
+      const held = manualUnits(b, date);
+      if (held <= 5e-3) throw new Error("No hay capital invertido en esa fecha.");
+      const q = Math.min(held, amount), px = amount / q;
+      out = [mk2({ type: "sell", symbol: SYM, name: b.name, qty: -q, price: px, amount }), mk2({ type: "withdrawal", amount: -amount })];
+    } else {
+      const held = manualUnits(b, date);
+      if (held <= 5e-3) throw new Error("No hay capital invertido en esa fecha para valorar.");
+      setBrokerPrice(b, SYM, amount / held, 1, date, "EUR");
+      return [];
+    }
+    b.txs.push(...out);
+    b.txs.sort(byDay);
+    return out;
+  }
+  function yearsBetween(a, b) {
+    const [y1, m1, d1] = a.split("-").map(Number), [y2, m2, d2] = b.split("-").map(Number);
+    let months = (y2 - y1) * 12 + (m2 - m1);
+    if (d2 < d1) months--;
+    const anchor = new Date(Date.UTC(y1, m1 - 1 + months, d1));
+    return months / 12 + (Date.parse(b + "T00:00:00Z") - anchor.getTime()) / 864e5 / 365;
+  }
+  function createLoan(s, o, today) {
+    if (!(o.capital > 0)) throw new Error("Indica el capital prestado.");
+    if (!(o.end > o.start)) throw new Error("La fecha de vencimiento tiene que ser posterior a la de inicio.");
+    const yrs = yearsBetween(o.start, o.end);
+    const rate = o.rate != null && o.rate > 0 ? o.rate : o.totalPct != null && o.totalPct > 0 ? o.totalPct / yrs : NaN;
+    if (!(rate > 0)) throw new Error("Indica el tipo anual o el rendimiento total.");
+    const total = r22(o.totalPct != null && o.totalPct > 0 ? o.capital * o.totalPct : o.capital * rate * yrs);
+    const b = addManualInvestment(s, o.name, "loan", o.note);
+    b.manual.loan = { capital: o.capital, start: o.start, end: o.end, rate, total, repaid: o.repaid };
+    addManualMove(b, "aport", o.start, o.capital, "Capital prestado");
+    if (o.repaid) {
+      addManualMove(b, "income", o.end, total, "Intereses del pr\xE9stamo");
+      addManualMove(b, "return", o.end, o.capital, "Devoluci\xF3n del capital");
+    } else loanAccrual(b, today);
+    return b;
+  }
+  function loanAccrual(b, today) {
+    if (!isManual(b) || !b.manual.loan || b.manual.loan.repaid) return;
+    const L = b.manual.loan, end = today < L.end ? today : L.end, span = Date.parse(L.end) - Date.parse(L.start);
+    b.priceHist = { [SYM]: {} };
+    delete b.prices[SYM];
+    const at = (d2) => 1 + L.total / L.capital * Math.min(1, (Date.parse(d2) - Date.parse(L.start)) / span);
+    const d = /* @__PURE__ */ new Date(L.start + "T12:00:00Z");
+    d.setUTCMonth(d.getUTCMonth() + 1, 1);
+    for (; d.toISOString().slice(0, 10) < end; d.setUTCMonth(d.getUTCMonth() + 1)) b.priceHist[SYM][d.toISOString().slice(0, 10)] = { price: at(d.toISOString().slice(0, 10)), fx: 1 };
+    if (end > L.start) setBrokerPrice(b, SYM, at(end), 1, end, "EUR");
+  }
+  function refreshLoans(s, today) {
+    s.brokers.forEach((b) => loanAccrual(b, today));
+  }
+  function settleLoan(b, date, interest, capital) {
+    if (!isManual(b) || !b.manual.loan) throw new Error("No es un pr\xE9stamo.");
+    const L = b.manual.loan;
+    L.repaid = true;
+    b.priceHist = {};
+    delete b.prices[SYM];
+    if (interest > 0) addManualMove(b, "income", date, interest, "Intereses del pr\xE9stamo");
+    addManualMove(b, "return", date, capital ?? manualUnits(b, date), "Devoluci\xF3n del capital");
+  }
+  function removeManualTx(b, id) {
+    b.txs = b.txs.filter((t) => t.id !== id);
+  }
+  var DROP = /* @__PURE__ */ new Set(["INC", "CORP", "CORPORATION", "CO", "LTD", "PLC", "NV", "SA", "AG", "SE", "CLASS", "A", "B", "C", "THE", "HOLDINGS", "HOLDING", "GROUP", "COMPANY", "REG", "ORD", "SHS", "ADR", "SPA", "AB", "ASA", "LIMITED"]);
+  function nameKey(name) {
+    return name.toUpperCase().replace(/[^A-Z0-9 ]+/g, " ").split(/\s+/).filter((w) => w && !DROP.has(w)).slice(0, 2).join(" ");
+  }
+  function autoGroup(h) {
+    if (h.clase === "Acciones") {
+      const k = nameKey(h.name);
+      if (k) return k;
+    }
+    const isin = [h.key.split(":").pop() ?? "", h.symbol].find((x) => isIsin(x));
+    return isin || h.yahoo || h.symbol || h.name;
+  }
+  function setCombine(s, keys, label) {
+    s.combine ?? (s.combine = {});
+    const l = label.trim();
+    for (const k of keys) {
+      if (l) s.combine[k] = l;
+      else delete s.combine[k];
+    }
+  }
+  function parseCapitalCall(lines) {
+    const T = lines.map((l) => l.replace(/\s+/g, " ").trim()).join(" ");
+    if (!/Llamada de capital/i.test(T) || !/Importe a ingresar|Desembolso actual/i.test(T)) throw new Error("No es una notificaci\xF3n de llamada de capital.");
+    const n2 = (re) => {
+      const m = T.match(re);
+      return m ? Number(m[1].replace(/\./g, "").replace(",", ".")) : NaN;
+    };
+    const dmy2 = (re) => T.match(re)?.[1].split("/").reverse().join("-") ?? "";
+    const fund = (T.match(/en tu fondo (.+?) por valor de/i)?.[1] ?? "").replace(/\s+/g, " ").trim();
+    const manager = /crescenta/i.test(T) ? "Crescenta" : fund.split(" ")[0] || "Capital privado";
+    const call = n2(/Importe llamada de capital (-?[\d.]+,\d{2}) ?€/i), pay = n2(/Importe a ingresar (-?[\d.]+,\d{2}) ?€/i);
+    const paidTotal = n2(/Total desembolsado (-?[\d.]+,\d{2}) ?€/i), pending = n2(/Total pendiente desembolso (-?[\d.]+,\d{2}) ?€/i);
+    const order = T.match(/se ha producido la (\S+) llamada/i)?.[1] ?? "";
+    if (!fund || !(pay > 0) || !(call > 0)) throw new Error("No encuentro el fondo o el importe de la llamada de capital.");
+    return { manager, fund, date: dmy2(/Fecha de env[ií]o (\d{2}\/\d{2}\/\d{4})/i), deadline: dmy2(/Fecha l[ií]mite (\d{2}\/\d{2}\/\d{4})/i), call, fee: Math.round((pay - call) * 100) / 100, pay, paidTotal, pending, commitment: Math.round(((paidTotal || 0) + (pending || 0)) * 100) / 100, order };
+  }
+  function importCapitalCall(s, cc) {
+    var _a;
+    let b = s.brokers.find((x) => isManual(x) && x.name.toLowerCase() === cc.fund.toLowerCase());
+    const created = !b;
+    if (!b) b = addManualInvestment(s, cc.fund, "pe", cc.manager);
+    const key2 = `${cc.date}|${cc.pay}|${cc.paidTotal}`;
+    (_a = b.manual).calls ?? (_a.calls = []);
+    if (b.manual.calls.includes(key2)) return { broker: b, created, added: false };
+    if (cc.commitment > 0) b.manual.commitment = cc.commitment;
+    addManualMove(b, "aport", cc.date || cc.deadline, cc.pay, `Llamada de capital${cc.order ? " " + cc.order : ""}${cc.fee ? ` (con ${cc.fee.toLocaleString("es-ES", { minimumFractionDigits: 2 })} \u20AC de comisi\xF3n)` : ""}`);
+    b.manual.calls.push(key2);
+    return { broker: b, created, added: true };
+  }
+
+  // src/core/wallets.ts
+  function detectChain(a) {
+    const x = a.trim();
+    if (/^0x[0-9a-fA-F]{40}$/.test(x)) return "evm";
+    if (/^(bc1[02-9ac-hj-np-z]{11,71}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/.test(x)) return "btc";
+    if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(x)) return "sol";
+    return null;
+  }
+  var CHAIN_LABEL = { btc: "Bitcoin", evm: "EVM (Ethereum y redes compatibles)", sol: "Solana" };
+  function addWallet(s, address, label = "") {
+    const a = address.trim(), chain2 = detectChain(a);
+    if (!chain2) throw new Error("No reconozco la direcci\xF3n: tiene que ser de Bitcoin (bc1\u2026, 1\u2026, 3\u2026), EVM (0x\u2026) o Solana.");
+    s.wallets ?? (s.wallets = []);
+    if (s.wallets.some((w2) => w2.address.toLowerCase() === a.toLowerCase())) throw new Error("Esa cartera ya est\xE1 a\xF1adida.");
+    const w = { id: "wl" + a.slice(-10).toLowerCase(), label: label.trim() || `${chain2 === "btc" ? "Bitcoin" : chain2 === "sol" ? "Solana" : "EVM"} ${a.slice(0, 6)}\u2026${a.slice(-4)}`, chain: chain2, address: a };
+    s.wallets.push(w);
+    return w;
+  }
+  function removeWallet(s, id) {
+    s.wallets = (s.wallets ?? []).filter((w) => w.id !== id);
+  }
+  var CG = "https://api.coingecko.com/api/v3";
+  var CG_ID = { BTC: "bitcoin", ETH: "ethereum", WETH: "ethereum", WBTC: "wrapped-bitcoin", cbBTC: "coinbase-wrapped-btc", USDC: "usd-coin", "USDC.e": "usd-coin", USDbC: "usd-coin", USDT: "tether", DAI: "dai", ARB: "arbitrum", OP: "optimism", POL: "polygon-ecosystem-token", MATIC: "polygon-ecosystem-token", SOL: "solana", JitoSOL: "jito-staked-sol", mSOL: "msol", JUP: "jupiter-exchange-solana", BONK: "bonk", wstETH: "wrapped-steth", AAVE: "aave", UNI: "uniswap", LINK: "chainlink" };
+  async function cgPrices(f, symbols) {
+    const ids = [...new Set(symbols.map((s) => CG_ID[s]).filter(Boolean))];
+    if (!ids.length) return {};
+    const r = await f(`${CG}/simple/price?ids=${ids.join(",")}&vs_currencies=eur,usd`);
+    if (!r.ok) throw new Error(`CoinGecko respondi\xF3 ${r.status}`);
+    const j = await r.json(), out = {};
+    for (const s of symbols) {
+      const v = j[CG_ID[s]]?.eur;
+      if (v > 0) out[s] = v;
+    }
+    const u = j["usd-coin"];
+    if (u?.eur > 0 && u?.usd > 0) out.__EURUSD = u.eur / u.usd;
+    return out;
+  }
+  async function cgTokenPrice(f, platform, contract) {
+    try {
+      const r = await f(`${CG}/simple/token_price/${platform}?contract_addresses=${contract}&vs_currencies=eur`);
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j[contract.toLowerCase()]?.eur ?? j[contract]?.eur ?? null;
+    } catch {
+      return null;
+    }
+  }
+  var NPM = "0xC36442b4a4522E871399CD717aBDD847Ab11FE88";
+  var FACT = "0x1F98431c8aD98523631AE4a59f267346ea31F984";
+  var AAVE_L2 = "0x794a61358D6845594F94dc1DB02A252b5b4814aD";
+  var EVM_NETS = [
+    {
+      key: "ethereum",
+      name: "Ethereum",
+      rpc: ["https://ethereum-rpc.publicnode.com", "https://eth.llamarpc.com"],
+      native: "ETH",
+      platform: "ethereum",
+      aave: "0x87870Bca3F3fD6335C3F4ce8392D69350B4fA4E2",
+      npm: NPM,
+      factory: FACT,
+      tokens: { USDC: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48", USDT: "0xdAC17F958D2ee523a2206206994597C13D831ec7", WETH: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2", WBTC: "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599", DAI: "0x6B175474E89094C44Da98b954EedeAC495271d0F", cbBTC: "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf" }
+    },
+    {
+      key: "arbitrum",
+      name: "Arbitrum",
+      rpc: ["https://arbitrum-one-rpc.publicnode.com", "https://arb1.arbitrum.io/rpc"],
+      native: "ETH",
+      platform: "arbitrum-one",
+      aave: AAVE_L2,
+      npm: NPM,
+      factory: FACT,
+      tokens: { USDC: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831", "USDC.e": "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8", USDT: "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9", WETH: "0x82aF49447D8a07e3bd95BD0d56f35241523fBab1", WBTC: "0x2f2a2543B76A4166549F7aaB2e75Bef0aefC5B0f", ARB: "0x912CE59144191C1204E64559FE8253a0e49E6548" }
+    },
+    {
+      key: "base",
+      name: "Base",
+      rpc: ["https://base-rpc.publicnode.com", "https://mainnet.base.org"],
+      native: "ETH",
+      platform: "base",
+      aave: "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+      npm: "0x03a520b32C04BF3bEEf7BEb72E919cf822Ed34f1",
+      factory: "0x33128a8fC17869897dcE68Ed026d694621f6FDfD",
+      tokens: { USDC: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", WETH: "0x4200000000000000000000000000000000000006", cbBTC: "0xcbB7C0000aB88B473b1f5aFd9ef808440eed33Bf" }
+    },
+    {
+      key: "optimism",
+      name: "Optimism",
+      rpc: ["https://optimism-rpc.publicnode.com", "https://mainnet.optimism.io"],
+      native: "ETH",
+      platform: "optimistic-ethereum",
+      aave: AAVE_L2,
+      npm: NPM,
+      factory: FACT,
+      tokens: { USDC: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85", USDT: "0x94b008aA00579c1307B0EF2c499aD98a8ce58e58", WETH: "0x4200000000000000000000000000000000000006", OP: "0x4200000000000000000000000000000000000042" }
+    },
+    {
+      key: "polygon",
+      name: "Polygon",
+      rpc: ["https://polygon-bor-rpc.publicnode.com", "https://polygon-rpc.com"],
+      native: "POL",
+      platform: "polygon-pos",
+      aave: AAVE_L2,
+      npm: NPM,
+      factory: FACT,
+      tokens: { USDC: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359", "USDC.e": "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174", USDT: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F", WETH: "0x7ceB23fD6bC0adD59E62ac25578270cFf1b9f619", WBTC: "0x1BFD67037B42Cf73acF2047067bd4F2C47D9BfD6" }
+    }
+  ];
+  var SEL = { balanceOf: "0x70a08231", decimals: "0x313ce567", symbol: "0x95d89b41", getReserveData: "0x35ea6a75", getUserAccountData: "0xbf92857c", tokenOfOwnerByIndex: "0x2f745c59", positions: "0x99fbab88", getPool: "0x1698ee82", slot0: "0x3850c7bd" };
+  var pad = (h) => h.replace(/^0x/, "").toLowerCase().padStart(64, "0");
+  var words = (hex) => {
+    const h = (hex ?? "").replace(/^0x/, "");
+    const out = [];
+    for (let i = 0; i + 64 <= h.length; i += 64) out.push(h.slice(i, i + 64));
+    return out;
+  };
+  var big = (w) => BigInt("0x" + (w || "0"));
+  var addr = (w) => "0x" + w.slice(24);
+  var int24 = (w) => {
+    let v = Number(BigInt("0x" + w.slice(-6)));
+    if (v >= 8388608) v -= 16777216;
+    return v;
+  };
+  var toNum = (v, dec3) => Number(v) / 10 ** dec3;
+  function abiString(hex) {
+    const h = (hex ?? "").replace(/^0x/, "");
+    if (!h) return "";
+    if (h.length === 64) return Buffer_from_hex(h).replace(/\0+$/, "");
+    const ws = words(h), len = Number(big(ws[1] ?? "0"));
+    return Buffer_from_hex(h.slice(128, 128 + len * 2));
+  }
+  function Buffer_from_hex(h) {
+    let s = "";
+    for (let i = 0; i + 2 <= h.length; i += 2) {
+      const c = parseInt(h.slice(i, i + 2), 16);
+      if (c) s += String.fromCharCode(c);
+    }
+    try {
+      return decodeURIComponent(escape(s));
+    } catch {
+      return s;
+    }
+  }
+  var Rpc = class {
+    constructor(f, urls) {
+      __publicField(this, "f", f);
+      __publicField(this, "urls", urls);
+      __publicField(this, "i", 0);
+    }
+    async call(method, params) {
+      let last = "";
+      for (let k = 0; k < this.urls.length; k++) {
+        const url = this.urls[(this.i + k) % this.urls.length];
+        try {
+          const r = await this.f(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+          if (!r.ok) {
+            last = `${r.status}`;
+            continue;
+          }
+          const j = await r.json();
+          if (j.error) {
+            if (/execution reverted|revert/i.test(j.error.message ?? "")) return null;
+            last = j.error.message ?? "error";
+            continue;
+          }
+          this.i = (this.i + k) % this.urls.length;
+          return j.result;
+        } catch (e) {
+          last = e?.message ?? "sin conexi\xF3n";
+        }
+      }
+      throw new Error(last || "sin respuesta");
+    }
+    eth(to, data) {
+      return this.call("eth_call", [{ to, data }, "latest"]);
+    }
+  };
+  async function evmNet(f, net, owner, px, out, errors, unpriced) {
+    const rpc = new Rpc(f, net.rpc), o = pad(owner), price = (s) => px[s] ?? null;
+    const decCache = {}, symCache = {};
+    const dec3 = async (t) => decCache[t] ?? (decCache[t] = Number(big(words(await rpc.eth(t, SEL.decimals))[0] ?? "12")) || 18);
+    const sym = async (t) => {
+      if (symCache[t]) return symCache[t];
+      const k = Object.entries(net.tokens).find(([, a]) => a.toLowerCase() === t.toLowerCase())?.[0];
+      return symCache[t] = k ?? (abiString(await rpc.eth(t, SEL.symbol)) || t.slice(0, 8));
+    };
+    const tokPrice = async (t, s) => {
+      var _a;
+      return price(s) ?? (px[_a = "c:" + net.key + t.toLowerCase()] ?? (px[_a] = await cgTokenPrice(f, net.platform, t) ?? NaN));
+    };
+    const bal = toNum(BigInt(await rpc.call("eth_getBalance", [owner, "latest"]) ?? "0x0"), 18);
+    if (bal > 1e-9) {
+      const p = price(net.native);
+      out.push({ network: net.name, protocol: "Cartera", kind: "native", symbol: net.native, name: net.native, qty: bal, price: p, value: p ? bal * p : 0 });
+      if (!p) unpriced.push(net.native);
+    }
+    for (const [s, t] of Object.entries(net.tokens)) {
+      const w = words(await rpc.eth(t, SEL.balanceOf + o))[0];
+      if (!w || big(w) === 0n) continue;
+      const q = toNum(big(w), await dec3(t));
+      if (q < 1e-9) continue;
+      const p = price(s);
+      out.push({ network: net.name, protocol: "Cartera", kind: "token", symbol: s, name: s, qty: q, price: p, value: p ? q * p : 0 });
+      if (!p) unpriced.push(s);
+    }
+    if (net.aave) {
+      try {
+        const acc = words(await rpc.eth(net.aave, SEL.getUserAccountData + o));
+        if (acc.length >= 6 && (big(acc[0]) > 0n || big(acc[1]) > 0n)) {
+          const parts = [];
+          let value = 0;
+          for (const [s, t] of Object.entries(net.tokens)) {
+            const rd = words(await rpc.eth(net.aave, SEL.getReserveData + pad(t)));
+            if (rd.length < 11) continue;
+            const aTok = addr(rd[8]), dTok = addr(rd[10]), d = await dec3(t), p = price(s) ?? 0;
+            const sup = toNum(big(words(await rpc.eth(aTok, SEL.balanceOf + o))[0] ?? "0"), d), debt = toNum(big(words(await rpc.eth(dTok, SEL.balanceOf + o))[0] ?? "0"), d);
+            if (sup > 1e-9) {
+              parts.push({ symbol: s, qty: sup, value: sup * p });
+              value += sup * p;
+              if (!p) unpriced.push(s);
+            }
+            if (debt > 1e-9) {
+              parts.push({ symbol: s, qty: -debt, value: -debt * p });
+              value -= debt * p;
+              if (!p) unpriced.push(s);
+            }
+          }
+          const hf = Number(big(acc[5])) / 1e18, usd = (Number(big(acc[0])) - Number(big(acc[1]))) / 1e8;
+          if (!parts.length && px.__EURUSD) value = usd * px.__EURUSD;
+          out.push({ network: net.name, protocol: "Aave v3", kind: "aave", symbol: "AAVE-" + net.key.toUpperCase(), name: `Aave v3 \xB7 ${net.name}`, qty: 1, price: value, value, parts, detail: `Dep\xF3sitos ${(Number(big(acc[0])) / 1e8).toLocaleString("es-ES", { maximumFractionDigits: 0 })} $ \xB7 deuda ${(Number(big(acc[1])) / 1e8).toLocaleString("es-ES", { maximumFractionDigits: 0 })} $${big(acc[1]) > 0n ? ` \xB7 factor de salud ${hf > 1e6 ? "\u221E" : hf.toFixed(2)}` : ""}` });
+        }
+      } catch (e) {
+        errors.push(`${net.name} \xB7 Aave: ${e.message}`);
+      }
+    }
+    if (net.npm && net.factory) {
+      try {
+        const n2 = Number(big(words(await rpc.eth(net.npm, SEL.balanceOf + o))[0] ?? "0"));
+        for (let i = 0; i < Math.min(n2, 30); i++) {
+          const id = big(words(await rpc.eth(net.npm, SEL.tokenOfOwnerByIndex + o + pad(i.toString(16))))[0] ?? "0");
+          const p = words(await rpc.eth(net.npm, SEL.positions + pad(id.toString(16))));
+          if (p.length < 12) continue;
+          const t0 = addr(p[2]), t1 = addr(p[3]), fee = Number(big(p[4])), tl = int24(p[5]), tu = int24(p[6]), L = Number(big(p[7])), ow0 = big(p[10]), ow1 = big(p[11]);
+          if (L === 0 && ow0 === 0n && ow1 === 0n) continue;
+          const pool = addr(words(await rpc.eth(net.factory, SEL.getPool + pad(t0) + pad(t1) + pad(fee.toString(16))))[0] ?? "0".repeat(64));
+          const s0w = words(await rpc.eth(pool, SEL.slot0));
+          const sp = Number(big(s0w[0] ?? "0")) / 2 ** 96, tick = int24(s0w[1] ?? "0".repeat(64));
+          const sa = Math.pow(1.0001, tl / 2), sb = Math.pow(1.0001, tu / 2);
+          let a0 = 0, a1 = 0;
+          if (sp <= sa) a0 = L * (sb - sa) / (sa * sb);
+          else if (sp < sb) {
+            a0 = L * (sb - sp) / (sp * sb);
+            a1 = L * (sp - sa);
+          } else a1 = L * (sb - sa);
+          const d0 = await dec3(t0), d1 = await dec3(t1), s0 = await sym(t0), s1 = await sym(t1);
+          const q0 = a0 / 10 ** d0 + toNum(ow0, d0), q1 = a1 / 10 ** d1 + toNum(ow1, d1);
+          const p0 = await tokPrice(t0, s0), p1 = await tokPrice(t1, s1), v0 = Number.isFinite(p0) ? q0 * p0 : 0, v1 = Number.isFinite(p1) ? q1 * p1 : 0;
+          if (!Number.isFinite(p0) && q0 > 0) unpriced.push(s0);
+          if (!Number.isFinite(p1) && q1 > 0) unpriced.push(s1);
+          const inRange = tick >= tl && tick < tu;
+          out.push({ network: net.name, protocol: "Uniswap v3", kind: "lp", symbol: `${s0}/${s1}`, name: `Uniswap v3 ${s0}/${s1} ${fee / 1e4} % \xB7 n\xBA ${id}`, qty: 1, price: v0 + v1, value: v0 + v1, parts: [{ symbol: s0, qty: q0, value: v0 }, { symbol: s1, qty: q1, value: v1 }], detail: inRange ? "Dentro de rango" : "Fuera de rango: no genera comisiones" });
+        }
+      } catch (e) {
+        errors.push(`${net.name} \xB7 Uniswap: ${e.message}`);
+      }
+    }
+  }
+  var SOL_RPC = ["https://api.mainnet-beta.solana.com", "https://solana-rpc.publicnode.com"];
+  var SPL = { EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v: "USDC", Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB: "USDT", J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn: "JitoSOL", mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So: "mSOL", JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN: "JUP", DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263: "BONK" };
+  var TOKEN_PROGRAMS = ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"];
+  async function solana(f, owner, px, out, unpriced) {
+    const rpc = new Rpc(f, SOL_RPC);
+    const lam = (await rpc.call("getBalance", [owner]))?.value ?? 0, sol = lam / 1e9;
+    if (sol > 1e-9) {
+      const p = px.SOL ?? null;
+      out.push({ network: "Solana", protocol: "Cartera", kind: "native", symbol: "SOL", name: "SOL", qty: sol, price: p, value: p ? sol * p : 0 });
+      if (!p) unpriced.push("SOL");
+    }
+    for (const prog of TOKEN_PROGRAMS) {
+      const res = await rpc.call("getTokenAccountsByOwner", [owner, { programId: prog }, { encoding: "jsonParsed" }]);
+      for (const acc of res?.value ?? []) {
+        const info = acc.account?.data?.parsed?.info, q = Number(info?.tokenAmount?.uiAmount ?? 0);
+        if (!(q > 0)) continue;
+        const mint = info.mint, s = SPL[mint] ?? `${mint.slice(0, 4)}\u2026${mint.slice(-4)}`;
+        const p = px[s] ?? await cgTokenPrice(f, "solana", mint);
+        if (!p) unpriced.push(s);
+        out.push({ network: "Solana", protocol: "Cartera", kind: "token", symbol: s, name: SPL[mint] ?? `Token ${mint}`, qty: q, price: p ?? null, value: p ? q * p : 0 });
+      }
+    }
+  }
+  async function bitcoin(f, address, px, out, unpriced) {
+    const r = await f(`https://mempool.space/api/address/${address}`);
+    if (!r.ok) throw new Error(`mempool.space respondi\xF3 ${r.status}`);
+    const j = await r.json(), c = j.chain_stats ?? {}, m = j.mempool_stats ?? {};
+    const sats = (c.funded_txo_sum ?? 0) - (c.spent_txo_sum ?? 0) + (m.funded_txo_sum ?? 0) - (m.spent_txo_sum ?? 0), q = sats / 1e8;
+    const p = px.BTC ?? null;
+    if (!p) unpriced.push("BTC");
+    out.push({ network: "Bitcoin", protocol: "Cartera", kind: "native", symbol: "BTC", name: "BTC", qty: q, price: p, value: p ? q * p : 0, detail: `${c.tx_count ?? 0} transacciones` });
+  }
+  async function refreshWallet(w, f, today) {
+    const out = [], errors = [], unpriced = [];
+    let px = {};
+    try {
+      px = await cgPrices(f, w.chain === "btc" ? ["BTC", "USDC"] : w.chain === "sol" ? ["SOL", "USDC", "USDT", "JitoSOL", "mSOL", "JUP", "BONK"] : ["ETH", "POL", "USDC", "USDT", "DAI", "WBTC", "cbBTC", "ARB", "OP"]);
+    } catch (e) {
+      errors.push(`Precios: ${e.message}`);
+    }
+    px["USDC.e"] ?? (px["USDC.e"] = px.USDC);
+    px.WETH ?? (px.WETH = px.ETH);
+    try {
+      if (w.chain === "btc") await bitcoin(f, w.address, px, out, unpriced);
+      else if (w.chain === "sol") await solana(f, w.address, px, out, unpriced);
+      else for (const net of EVM_NETS) {
+        try {
+          await evmNet(f, net, w.address, px, out, errors, unpriced);
+        } catch (e) {
+          errors.push(`${net.name}: ${e.message}`);
+        }
+      }
+    } catch (e) {
+      errors.push(e.message);
+    }
+    const value = out.reduce((a, p) => a + p.value, 0);
+    const snap = { at: (/* @__PURE__ */ new Date()).toISOString(), positions: out.filter((p) => p.kind !== "native" || p.qty > 0 || w.chain === "btc").sort((a, b) => b.value - a.value), value: Math.round(value * 100) / 100, errors, unpriced: [...new Set(unpriced)] };
+    if (!out.length && errors.length && w.snap) return { ...w.snap, errors };
+    w.snap = snap;
+    (w.hist ?? (w.hist = {}))[today] = snap.value;
+    return snap;
+  }
+  var BTC_LIKE = /^(BTC|WBTC|cbBTC|tBTC|BTCB)$/;
+  function walletPools(s, bs) {
+    var _a;
+    const ev = [], pool = {}, P = (k) => pool[k] ?? (pool[k] = { qty: 0, cost: 0 });
+    const swaps = [];
+    const carry = {}, Cy = (k) => carry[k] ?? (carry[k] = { qty: 0, cost: 0 });
+    for (const b of s.brokers) for (const x of bs(b).xfers) ev.push({ date: x.date, k: 0, f: () => {
+      const p = P(x.symbol);
+      if (x.qty < 0) {
+        const cy = Cy(b.id + ":" + x.symbol), q = Math.min(cy.qty, -x.qty), extra = cy.qty > 0 ? cy.cost * q / cy.qty : 0;
+        cy.qty -= q;
+        cy.cost -= extra;
+        p.qty += -x.qty;
+        p.cost += -x.amount + extra;
+      } else {
+        const q = Math.min(p.qty, x.qty), c = p.qty ? p.cost * q / p.qty : 0;
+        p.qty -= q;
+        p.cost -= c;
+        if (!(x.amount > 0)) {
+          const cy = Cy(b.id + ":" + x.symbol);
+          cy.qty += x.qty;
+          cy.cost += c;
+        }
+      }
+    } });
+    for (const o of s.walletOps ?? []) ev.push({ date: o.date, k: 1, f: () => {
+      const p = P(o.fromSym), q = Math.min(p.qty, o.fromQty), cost = p.qty > 0 ? p.cost * q / p.qty : 0;
+      p.qty -= q;
+      p.cost -= cost;
+      const t = P(o.toSym);
+      t.qty += o.toQty;
+      t.cost += o.value;
+      const short = o.fromQty - q > Math.max(1e-8, o.fromQty * 0.01) ? o.fromQty - q : 0;
+      const where = short ? Object.entries(carry).filter(([k, c]) => k.endsWith(":" + o.fromSym) && c.qty > 1e-8).map(([k]) => s.brokers.find((b) => b.id === k.split(":")[0])?.name ?? "").filter(Boolean) : [];
+      swaps.push({ ...o, cost, gain: o.value - cost, short, where });
+    } });
+    ev.sort((a, b) => a.date.localeCompare(b.date) || a.k - b.k).forEach((e) => e.f());
+    const years = {};
+    for (const w of swaps) {
+      const y = years[_a = w.date.slice(0, 4)] ?? (years[_a] = { gain: 0, n: 0 });
+      y.gain += w.gain;
+      y.n++;
+    }
+    return { pool, swaps, years, cost: Object.values(pool).reduce((a, p) => a + Math.max(0, p.cost), 0) };
+  }
+  function addWalletSwap(s, o) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.date)) throw new Error("Fecha no v\xE1lida.");
+    if (!o.fromSym || !o.toSym || !(o.fromQty > 0) || !(o.toQty > 0)) throw new Error("Indica qu\xE9 entregaste y qu\xE9 recibiste, con sus cantidades.");
+    if (!(o.value >= 0)) throw new Error("Indica el valor en euros del intercambio.");
+    const op = { id: "ws" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: "swap", ...o, fromSym: o.fromSym.trim(), toSym: o.toSym.trim() };
+    (s.walletOps ?? (s.walletOps = [])).push(op);
+    s.walletOps.sort((a, b) => a.date.localeCompare(b.date));
+    return op;
+  }
+  function removeWalletSwap(s, id) {
+    s.walletOps = (s.walletOps ?? []).filter((o) => o.id !== id);
+  }
+  var isBtcLike = (sym) => BTC_LIKE.test(sym);
+  function walletCost(s, brokerSummary2) {
+    if (s.walletCost != null && s.walletCost >= 0) return { cost: s.walletCost, manual: true };
+    return { cost: walletPools(s, brokerSummary2).cost, manual: false };
+  }
+  function walletsValue(s) {
+    return (s.wallets ?? []).reduce((a, w) => a + (w.snap?.value ?? 0), 0);
+  }
+  async function cryptoPriceOn(f, sym, date, yahoo) {
+    const id = CG_ID[sym];
+    if (id) {
+      try {
+        const [y, m, d] = date.split("-");
+        const r = await f(`${CG}/coins/${id}/history?date=${d}-${m}-${y}&localization=false`);
+        if (r.ok) {
+          const v = (await r.json())?.market_data?.current_price?.eur;
+          if (v > 0) return v;
+        }
+      } catch {
+      }
+    }
+    if (yahoo) {
+      const base2 = BTC_LIKE.test(sym) ? "BTC" : sym === "WETH" ? "ETH" : sym.replace(/\.e$/, "");
+      try {
+        const from = new Date(Date.parse(date) - 6 * 864e5).toISOString().slice(0, 10), c = await yahoo(`${base2}-EUR`, from);
+        const row = c?.rows.filter((r) => r[0] <= date).at(-1);
+        if (row) return row[1];
+      } catch {
+      }
+    }
+    return null;
+  }
+  async function priceBrokerCrypto(b, f, yahoo) {
+    let done = 0, miss = 0;
+    const cache = {};
+    for (const t of b.txs.filter((x) => x.needsPrice && x.type === "buy")) {
+      const k = t.symbol + t.date;
+      const p = k in cache ? cache[k] : cache[k] = await cryptoPriceOn(f, t.symbol, t.date, yahoo);
+      if (!p) {
+        miss++;
+        continue;
+      }
+      const v = Math.round(t.qty * p * 100) / 100, pair = b.txs.find((x) => x !== t && x.needsPrice && x.date === t.date && x.time === t.time && (x.type === "deposit" || x.type === "interest"));
+      t.price = p;
+      t.amount = -v;
+      delete t.needsPrice;
+      if (pair) {
+        pair.amount = v;
+        delete pair.needsPrice;
+      }
+      done++;
+    }
+    return { done, miss };
+  }
 
   // src/core/analytics.ts
-  var CLASES = ["Acciones", "Fondos y ETF", "Materias primas", "Plan de pensiones", "Cripto", "Capital privado", "Liquidez", "Otros"];
+  var CLASES = ["Acciones", "Fondos y ETF", "Materias primas", "Plan de pensiones", "Cripto", "Capital privado", "Pr\xE9stamos", "Inmuebles", "Liquidez", "Otros"];
   var REGIONES = ["EE. UU.", "Europa", "Global", "Asia", "Emergentes", "Otros"];
   var EU = ["ES", "FR", "DE", "IT", "NL", "BE", "PT", "IE", "LU", "AT", "FI", "DK", "SE", "NO", "CH", "GB"];
+  var MANUAL_CLASS = { loan: "Pr\xE9stamos", pe: "Capital privado", property: "Inmuebles", deposit: "Liquidez", other: "Otros" };
+  var CRYPTO = /^(BTC|ETH|USDC|USDT|SOL|ADA|DOT|XRP|BNB|AVAX|MATIC|POL|LINK|UNI|AAVE|DAI|EURC|ARB|OP|DOGE|LTC|ATOM|NEAR|TON|TRX)$/;
   function autoTax(h) {
+    if (h.kind?.startsWith("manual:")) return { clase: MANUAL_CLASS[h.kind.slice(7)] ?? "Otros", region: "Europa", tema: "" };
+    if (h.kind === "crypto" || !h.isCash && CRYPTO.test(h.symbol)) return { clase: "Cripto", region: "Global", tema: "" };
     const isin = [h.symbol, (h.key ?? "").split(":").pop() ?? ""].find((x) => isIsin(x)) ?? "";
     const n2 = h.name.toUpperCase();
     const clase = h.isCash ? "Liquidez" : h.kind === "pension" ? "Plan de pensiones" : /\bETC\b|PHYSICAL GOLD|\bGOLD\b(?!.*MINER)|\bORO\b|SILVER|COMMODIT/.test(n2) ? "Materias primas" : /\bETF\b|UCITS|ISHARES|AMUNDI|VANECK|XTRACKERS|INVESCO|SPDR|LYXOR|VANGUARD|\bFUND\b|FONDO|\bFI\b/.test(n2) ? "Fondos y ETF" : "Acciones";
@@ -1413,14 +2346,23 @@ var FinCore = (() => {
   }
   function holdings(s, opts = {}) {
     const tx = s.taxonomy ?? {}, out = [];
-    const withTax = (h, kind) => {
+    const cb = s.combine ?? {};
+    const withTax = (h, kind, yahoo) => {
       const a = autoTax({ ...h, kind }), o = tx[h.key] ?? {};
-      return { ...h, tax: { clase: o.clase || a.clase, region: o.region || a.region, tema: o.tema || a.tema || "Sin tema" } };
+      const tax = { clase: o.clase || a.clase, region: o.region || a.region, tema: o.tema || a.tema || "Sin tema" };
+      return { ...h, tax, group: h.isCash ? h.name : cb[h.key] || autoGroup({ name: h.name, symbol: h.symbol, key: h.key, clase: tax.clase, yahoo }) };
     };
     for (const b of s.brokers) {
       const sm = brokerSummary(b);
-      for (const p of sm.open) out.push(withTax({ key: `${b.id}:${p.symbol}`, source: b.id, sourceName: b.name, symbol: isIsin(p.symbol) ? b.quoteMap?.[p.symbol]?.code || p.name : p.symbol, name: p.name, ccy: p.ccy, units: p.qty, value: p.value, cost: p.cost, gain: p.gain, gainPct: p.gainPct, priceDate: p.priceDate, live: p.priceSource === "mercado" }));
+      const kind = b.manual ? "manual:" + b.manual.kind : b.kind;
+      for (const p of sm.open) out.push(withTax({ key: `${b.id}:${p.symbol}`, source: b.id, sourceName: b.name, symbol: b.manual ? b.name : isIsin(p.symbol) ? b.quoteMap?.[p.symbol]?.yahoo || b.quoteMap?.[p.symbol]?.code || p.name : p.symbol, brokerSymbol: p.symbol, name: p.name, ccy: p.ccy, units: p.qty, value: p.value, cost: p.cost, gain: p.gain, gainPct: p.gainPct, priceDate: p.priceDate, live: p.priceSource === "mercado" || !!b.manual }, kind, b.quoteMap?.[p.symbol]?.yahoo));
       if (sm.cashKnown && Math.abs(sm.cash) > 0.5) out.push(withTax({ key: `${b.id}:cash`, source: b.id, sourceName: b.name, symbol: "Efectivo", name: `Efectivo en ${b.name}`, ccy: b.base, units: 0, value: sm.cash, cost: sm.cash, gain: 0, gainPct: 0, priceDate: "", live: true, isCash: true }));
+    }
+    const wv = walletsValue(s), wc = s.wallets?.length ? walletCost(s, brokerSummary).cost : 0;
+    for (const w of s.wallets ?? []) for (const p of w.snap?.positions ?? []) {
+      if (!(p.value > 5e-3)) continue;
+      const cost = wv > 0 ? wc * p.value / wv : 0;
+      out.push(withTax({ key: `w:${w.id}:${p.network}:${p.symbol}`, source: w.id, sourceName: w.label, symbol: p.symbol, name: p.protocol === "Cartera" ? `${p.name} \xB7 ${p.network}` : p.name, ccy: "EUR", units: p.qty, value: p.value, cost, gain: p.value - cost, gainPct: cost ? (p.value - cost) / cost : 0, priceDate: w.snap.at.slice(0, 10), live: true }, "crypto"));
     }
     for (const a of s.assets) {
       const p = position(s, a.id);
@@ -1432,7 +2374,7 @@ var FinCore = (() => {
   function groupBy(hs, dim, top = 9) {
     const g = /* @__PURE__ */ new Map();
     for (const h of hs) {
-      const k = dim === "divisa" ? h.ccy : dim === "cuenta" ? h.sourceName : dim === "posicion" ? h.symbol : h.tax[dim];
+      const k = dim === "divisa" ? h.ccy : dim === "cuenta" ? h.sourceName : dim === "posicion" ? h.group : h.tax[dim];
       g.set(k, (g.get(k) ?? 0) + h.value);
     }
     let arr = [...g.entries()].map(([label, value]) => ({ label, value })).filter((x) => x.value > 0.5).sort((a, b) => b.value - a.value);
@@ -1451,9 +2393,11 @@ var FinCore = (() => {
     }
     dates.push(to);
     const pts = dates.map((date) => ({ date, value: 0, invested: 0 }));
+    const gsel = scope.startsWith("g:") ? groupMembers(s, scope.slice(2)) : null;
     for (const b of s.brokers) {
-      if (scope !== "all" && scope !== b.id) continue;
-      const cashKnown = b.cash != null || b.txs.some((t) => t.type === "deposit" || t.type === "withdrawal");
+      const only = gsel ? gsel.get(b.id) : null;
+      if (gsel ? !only : scope !== "all" && scope !== b.id) continue;
+      const cashKnown = !only && (b.cash != null || b.txs.some((t) => t.type === "deposit" || t.type === "withdrawal"));
       const px = /* @__PURE__ */ new Map(), fxs = /* @__PURE__ */ new Map(), ccyOf = /* @__PURE__ */ new Map();
       const push = (m, k, date, v) => {
         if (!(v > 0)) return;
@@ -1489,14 +2433,21 @@ var FinCore = (() => {
         const c = ccyOf.get(sym) ?? b.base;
         return last(px.get(sym), date) * (c === b.base ? 1 : last(fxs.get(c), date) || 1);
       };
-      const txs = b.txs;
+      const txs = only ? b.txs.filter((t) => only.has(t.symbol)) : b.txs;
       pts.forEach((pt) => {
         const units = /* @__PURE__ */ new Map();
-        let cash = 0, inv = 0;
+        let cash = 0, inv = 0, off = 0;
         for (const t of txs) {
           if (t.date > pt.date) break;
-          cash += t.amount;
+          if (!t.xfer) cash += t.amount;
           if (t.type === "buy" || t.type === "sell") units.set(t.symbol, (units.get(t.symbol) ?? 0) + t.qty);
+          else if (t.type === "split") units.set(t.symbol, (units.get(t.symbol) ?? 0) * t.qty);
+          if (t.xfer) {
+            const v = t.qty * (t.price ? t.price * (t.fx || 1) : priceOn(t.symbol, t.date));
+            if (scope === "all") off -= v;
+            else inv += v;
+            continue;
+          }
           if (cashKnown) {
             if (t.type === "deposit" || t.type === "withdrawal") inv += t.amount;
           } else if (t.type === "buy" || t.type === "sell") inv -= t.amount;
@@ -1505,20 +2456,73 @@ var FinCore = (() => {
         for (const [sym, q] of units) if (q > 1e-6) pos += q * priceOn(sym, pt.date);
         pt.value += pos + (cashKnown ? cash : 0);
         pt.invested += inv;
+        pt.off = (pt.off ?? 0) + off;
       });
     }
     for (const a of s.assets) {
-      if (scope !== "all" && scope !== a.id) continue;
+      if (gsel ? !gsel.has(a.id) : scope !== "all" && scope !== a.id) continue;
       pts.forEach((pt) => {
         const u = unitsAt(s, a.id, pt.date), p = priceAt(s, a.id, pt.date);
         pt.value += u * (p?.price ?? 0);
         pt.invested += investedAt(s, a.id, pt.date);
       });
     }
-    return pts.map((p) => ({ ...p, value: Math.round(p.value * 100) / 100, invested: Math.round(p.invested * 100) / 100, gain: Math.round((p.value - p.invested) * 100) / 100 }));
+    if (scope === "all") {
+      const ws = s.wallets;
+      pts.forEach((pt) => {
+        let hv = 0, any = false;
+        for (const w of ws ?? []) {
+          const ds = Object.keys(w.hist ?? {}).filter((d2) => d2 <= pt.date).sort();
+          if (ds.length) {
+            hv += w.hist[ds.at(-1)];
+            any = true;
+          }
+        }
+        pt.value += any ? hv : pt.off ?? 0;
+      });
+    }
+    return pts.map((p) => ({ date: p.date, value: Math.round(p.value * 100) / 100, invested: Math.round(p.invested * 100) / 100, gain: Math.round((p.value - p.invested) * 100) / 100 }));
+  }
+  function groupMembers(s, label) {
+    const m = /* @__PURE__ */ new Map(), cb = s.combine ?? {}, tx = s.taxonomy ?? {};
+    for (const b of s.brokers) {
+      const syms = [...new Set(b.txs.filter((t) => t.type === "buy" || t.type === "sell").map((t) => t.symbol))];
+      for (const sym of syms) {
+        const key2 = `${b.id}:${sym}`, name = b.names[sym] ?? sym, a = autoTax({ name, symbol: sym, key: key2, ccy: b.base, kind: b.manual ? "manual:" + b.manual.kind : b.kind });
+        const g = cb[key2] || autoGroup({ name: b.manual ? b.name : name, symbol: sym, key: key2, clase: tx[key2]?.clase || a.clase, yahoo: b.quoteMap?.[sym]?.yahoo });
+        if (g === label) (m.get(b.id) ?? m.set(b.id, /* @__PURE__ */ new Set()).get(b.id)).add(sym);
+      }
+    }
+    for (const a of s.assets) {
+      const key2 = `asset:${a.id}`;
+      if ((cb[key2] || autoGroup({ name: a.name, symbol: a.code || a.name, key: key2, clase: "Plan de pensiones" })) === label) m.set(a.id, /* @__PURE__ */ new Set());
+    }
+    return m;
+  }
+  function combinedPositions(hs) {
+    const g = /* @__PURE__ */ new Map();
+    for (const h of hs) if (!h.isCash) (g.get(h.group) ?? g.set(h.group, []).get(h.group)).push(h);
+    return [...g.entries()].map(([label, items]) => {
+      const value = items.reduce((a, h) => a + h.value, 0), cost = items.reduce((a, h) => a + h.cost, 0), units = items.reduce((a, h) => a + h.units, 0);
+      const sameUnit = items.every((h) => h.brokerSymbol !== "M") && new Set(items.map((h) => h.ccy)).size === 1 && (items.length === 1 || new Set(items.map((h) => h.name.toUpperCase())).size === 1 || items.every((h) => h.tax.clase === "Acciones"));
+      return { label, items, value, cost, gain: value - cost, gainPct: cost ? (value - cost) / cost : 0, units: sameUnit ? units : null, bep: sameUnit && units ? cost / units : null, clase: items[0].tax.clase, sources: [...new Set(items.map((h) => h.sourceName))] };
+    }).sort((a, b) => b.value - a.value);
   }
   function firstDate(s, scope) {
     const ds = [];
+    if (scope.startsWith("g:")) {
+      const m = groupMembers(s, scope.slice(2));
+      for (const b of s.brokers) {
+        const only = m.get(b.id);
+        const t = only && b.txs.find((x) => only.has(x.symbol));
+        if (t) ds.push(t.date);
+      }
+      for (const a of s.assets) if (m.has(a.id)) {
+        const o = s.ops.find((x) => x.asset === a.id);
+        if (o) ds.push(o.date);
+      }
+      return ds.sort()[0] ?? "";
+    }
     for (const b of s.brokers) if (scope === "all" || scope === b.id) {
       if (b.txs[0]) ds.push(b.txs[0].date);
     }
@@ -1530,11 +2534,21 @@ var FinCore = (() => {
   }
   function periodReturn(pts) {
     if (pts.length < 2) return { result: 0, pct: 0 };
-    const a = pts[0], z = pts.at(-1), flows = z.invested - a.invested, result = z.value - a.value - flows, base = a.value + flows / 2;
-    return { result, pct: base > 0 ? result / base : 0 };
+    const a = pts[0], z = pts.at(-1), flows = z.invested - a.invested, result = z.value - a.value - flows, base2 = a.value + flows / 2;
+    return { result, pct: base2 > 0 ? result / base2 : 0 };
   }
   function incomeByYear(s, scope) {
+    var _a;
     const y = {};
+    if (scope.startsWith("g:")) {
+      const m = groupMembers(s, scope.slice(2));
+      for (const b of s.brokers) {
+        const only = m.get(b.id);
+        if (!only) continue;
+        for (const r of brokerSummary(b).realized) if (only.has(r.symbol)) (y[_a = r.date.slice(0, 4)] ?? (y[_a] = { realized: 0, income: 0 })).realized += r.gain;
+      }
+      return y;
+    }
     for (const b of s.brokers) {
       if (scope !== "all" && scope !== b.id) continue;
       for (const [yr, v] of Object.entries(brokerSummary(b).years)) {
@@ -1550,8 +2564,8 @@ var FinCore = (() => {
     const out = [];
     pts.forEach((b, i) => {
       if (i > 0) {
-        const a = pts[i - 1], flow = b.invested - a.invested, base = a.value + Math.max(0, flow), end = b.value + Math.max(0, -flow);
-        if (base > 1 && end > 0) acc *= end / base;
+        const a = pts[i - 1], flow = b.invested - a.invested, base2 = a.value + Math.max(0, flow), end = b.value + Math.max(0, -flow);
+        if (base2 > 1 && end > 0) acc *= end / base2;
       }
       out.push({ date: b.date, pct: acc - 1 });
     });
@@ -1562,8 +2576,8 @@ var FinCore = (() => {
   var CONNECTOR = "http://127.0.0.1:47615";
   var unix = (d) => Math.floor(Date.parse(d + "T00:00:00Z") / 1e3);
   var day = (t) => new Date(t * 1e3).toISOString().slice(0, 10);
-  async function yahooChart(fetchFn, sym, from, base = CONNECTOR) {
-    const r = await fetchFn(`${base}/y/v8/finance/chart/${encodeURIComponent(sym)}?period1=${unix(from)}&period2=${Math.floor(Date.now() / 1e3) + 86400}&interval=1d&events=split`);
+  async function yahooChart(fetchFn, sym, from, base2 = CONNECTOR) {
+    const r = await fetchFn(`${base2}/y/v8/finance/chart/${encodeURIComponent(sym)}?period1=${unix(from)}&period2=${Math.floor(Date.now() / 1e3) + 86400}&interval=1d&events=split`);
     const j = await r.json(), res = j?.chart?.result?.[0];
     if (!res) return null;
     const ts = res.timestamp ?? [], cl = res.indicators?.quote?.[0]?.close ?? [];
@@ -1574,42 +2588,44 @@ var FinCore = (() => {
     });
     const splits = Object.values(res.events?.splits ?? {}).map((x) => ({ date: day(x.date), ratio: x.numerator / x.denominator })).filter((x) => x.ratio > 0 && x.ratio !== 1);
     if (splits.length) {
-      for (const r2 of rows) for (const sp of splits) if (r2[0] < sp.date) r2[1] *= sp.ratio;
+      for (const r3 of rows) for (const sp of splits) if (r3[0] < sp.date) r3[1] *= sp.ratio;
     }
     const m = res.meta ?? {}, lastT = m.regularMarketTime ? day(m.regularMarketTime + (m.gmtoffset ?? 0)) : rows.at(-1)?.[0];
     return { currency: m.currency ?? "", rows, last: m.regularMarketPrice > 0 ? { date: lastT ?? "", price: m.regularMarketPrice } : rows.length ? { date: rows.at(-1)[0], price: rows.at(-1)[1] } : null, splits };
   }
-  async function yahooSearch(fetchFn, q, base = CONNECTOR) {
-    const j = await (await fetchFn(`${base}/y/v1/finance/search?q=${encodeURIComponent(q)}&quotesCount=10&newsCount=0`)).json();
+  async function yahooSearch(fetchFn, q, base2 = CONNECTOR) {
+    const j = await (await fetchFn(`${base2}/y/v1/finance/search?q=${encodeURIComponent(q)}&quotesCount=10&newsCount=0`)).json();
     return (j?.quotes ?? []).filter((x) => x.symbol).map((x) => ({ symbol: x.symbol, exchange: x.exchange ?? "", name: x.longname || x.shortname || "", type: x.quoteType ?? "" }));
   }
   var EUR_SUFFIX = [".DE", ".MI", ".PA", ".AS", ".MC", ".F", ".BR", ".LS"];
-  async function candidates(fetchFn, sym, name, ccy, base) {
+  async function candidates(fetchFn, sym, name, ccy, base2) {
     const out = [];
+    if (/^(BTC|ETH|USDC|USDT|SOL|ADA|DOT|XRP|BNB|AVAX|MATIC|POL|LINK|UNI|AAVE|DAI|EURC|ARB|OP|DOGE|LTC|ATOM|NEAR|TON|TRX)$/.test(sym)) return [`${sym === "UNI" ? "UNI7083" : sym}-${ccy || "EUR"}`, `${sym}-USD`];
     if (!isIsin(sym) && ccy === "USD") out.push(sym.replace(/\s+/g, "-"));
-    const q = await yahooSearch(fetchFn, isIsin(sym) ? sym : sym.replace(/\s+/g, "-"), base).catch(() => []);
+    const q = await yahooSearch(fetchFn, isIsin(sym) ? sym : sym.replace(/\s+/g, "-"), base2).catch(() => []);
     const pref = (s) => ccy === "EUR" ? EUR_SUFFIX.indexOf("." + (s.split(".")[1] ?? "")) + 1 || 99 : s.includes(".") ? 50 : 0;
     q.sort((a, b) => pref(a.symbol) - pref(b.symbol)).forEach((x) => out.push(x.symbol));
     if (!isIsin(sym) && ccy === "EUR") EUR_SUFFIX.slice(0, 4).forEach((s) => out.push(sym + s));
-    if (out.length < 2 && name && name !== sym) (await yahooSearch(fetchFn, name.split(/\s+/).slice(0, 3).join(" "), base).catch(() => [])).forEach((x) => out.push(x.symbol));
+    if (out.length < 2 && name && name !== sym) (await yahooSearch(fetchFn, name.split(/\s+/).slice(0, 3).join(" "), base2).catch(() => [])).forEach((x) => out.push(x.symbol));
     return [...new Set(out)].slice(0, 8);
   }
   async function refreshYahoo(b, fetchFn, onProgress = () => {
-  }, base = CONNECTOR, wait = (ms) => new Promise((r) => setTimeout(r, ms))) {
+  }, base2 = CONNECTOR, wait = (ms) => new Promise((r) => setTimeout(r, ms))) {
     var _a;
     b.quoteMap ?? (b.quoteMap = {});
     b.priceHist ?? (b.priceHist = {});
     const res = { updated: [], failed: [], days: 0, at: (/* @__PURE__ */ new Date()).toISOString() };
+    if (b.manual) return res;
     const trades = b.txs.filter((t) => t.type === "buy" || t.type === "sell"), syms = [...new Set(trades.map((t) => t.symbol))];
     const info = (s) => {
       const ts = trades.filter((t) => t.symbol === s);
-      const held = ts.reduce((a, t) => a + t.qty, 0);
+      const held = unitsHeld(b, s);
       return { first: ts[0].date, last: held > 1e-6 ? "" : ts.at(-1).date, ccy: ts.at(-1).ccy, name: b.names[s] ?? ts.at(-1).name ?? s, trades: ts };
     };
     const ccys = [...new Set(trades.map((t) => t.ccy).filter((c) => c && c !== b.base))], fx = {};
     const first = trades[0]?.date ?? (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
     for (const c of ccys) {
-      const ch = await yahooChart(fetchFn, `${b.base}${c}=X`, first, base).catch(() => null);
+      const ch = await yahooChart(fetchFn, `${b.base}${c}=X`, first, base2).catch(() => null);
       fx[c] = new Map((ch?.rows ?? []).map(([d, v]) => [d, 1 / v]));
     }
     const fxOn = (c, d) => {
@@ -1627,8 +2643,16 @@ var FinCore = (() => {
     for (const s of syms) {
       const inf = info(s);
       onProgress(i++, syms.length, s);
+      const mapped = b.quoteMap[s]?.yahoo;
+      if (mapped === "-") continue;
+      const hist0 = b.priceHist[s] ?? {}, have0 = Object.keys(hist0).sort();
+      if (inf.last && have0.length && have0[0] <= inf.first && have0.at(-1) >= inf.last) continue;
+      if (inf.last && !mapped && b.yahooMiss?.[s] && Date.now() - Date.parse(b.yahooMiss[s]) < 30 * 864e5) {
+        res.failed.push({ symbol: s, reason: "Ya vendido: no encuentro su ticker en Yahoo; ind\xEDcalo en Ajustes o m\xE1rcalo \xABsin hist\xF3rico\xBB", closed: true });
+        continue;
+      }
       const hist = (_a = b.priceHist)[s] ?? (_a[s] = {}), have = Object.keys(hist).sort();
-      const from = have.length && have[0] <= inf.first ? (() => {
+      const from = have.length && have[0] <= inf.first && b.splitChecked?.[s] ? (() => {
         const d = /* @__PURE__ */ new Date(have.at(-1) + "T00:00:00Z");
         d.setUTCDate(d.getUTCDate() - 7);
         return d.toISOString().slice(0, 10);
@@ -1639,12 +2663,12 @@ var FinCore = (() => {
       })();
       try {
         let ysym = b.quoteMap[s]?.yahoo, ch = null;
-        if (ysym) ch = await yahooChart(fetchFn, ysym, from, base);
+        if (ysym) ch = await yahooChart(fetchFn, ysym, from, base2);
         else {
-          const ref = inf.trades.at(-1);
-          for (const cand of await candidates(fetchFn, s, inf.name, inf.ccy, base)) {
+          const ref = inf.trades.filter((t) => !t.manual && t.price > 0).at(-1) ?? inf.trades.at(-1);
+          for (const cand of await candidates(fetchFn, s, inf.name, inf.ccy, base2)) {
             await wait(150);
-            const c = await yahooChart(fetchFn, cand, inf.first, base).catch(() => null);
+            const c = await yahooChart(fetchFn, cand, inf.first, base2).catch(() => null);
             if (!c || !c.rows.length || c.currency.toUpperCase() !== inf.ccy.toUpperCase()) continue;
             const near = c.rows.filter(([d]) => d <= ref.date).at(-1) ?? c.rows[0];
             if (Math.abs(near[1] / ref.price - 1) > 0.08) continue;
@@ -1655,8 +2679,17 @@ var FinCore = (() => {
           if (ysym) b.quoteMap[s] = { ...b.quoteMap[s] ?? { provider: "finnhub", code: "" }, yahoo: ysym };
         }
         if (!ch || !ysym) {
-          res.failed.push({ symbol: s, reason: ysym ? `Yahoo no devuelve datos para ${ysym}` : "No encuentro su cotizaci\xF3n en Yahoo con la divisa y el precio de tus operaciones: indica el ticker de Yahoo a mano" });
+          if (inf.last && !ysym) (b.yahooMiss ?? (b.yahooMiss = {}))[s] = res.at;
+          res.failed.push({ symbol: s, reason: ysym ? `Yahoo no devuelve datos para ${ysym}` : inf.last ? "Ya vendido: no encuentro su ticker en Yahoo; ind\xEDcalo en Ajustes o m\xE1rcalo \xABsin hist\xF3rico\xBB" : "No encuentro su cotizaci\xF3n en Yahoo con la divisa y el precio de tus operaciones: indica el ticker de Yahoo a mano", closed: !!inf.last });
           continue;
+        }
+        if (b.yahooMiss) delete b.yahooMiss[s];
+        (b.splitChecked ?? (b.splitChecked = {}))[s] = res.at;
+        for (const sp of ch.splits ?? []) {
+          const before = /* @__PURE__ */ new Date(sp.date + "T00:00:00Z");
+          before.setUTCDate(before.getUTCDate() - 1);
+          if (unitsHeld(b, s, before.toISOString().slice(0, 10)) > 1e-6 && !b.txs.some((t) => t.type === "split" && t.symbol === s && Math.abs(Date.parse(t.date) - Date.parse(sp.date)) < 10 * 864e5) && !(b.splitHints ?? []).some((h) => h.symbol === s && h.date === sp.date))
+            (b.splitHints ?? (b.splitHints = [])).push({ symbol: s, date: sp.date, ratio: sp.ratio });
         }
         const ccy = inf.ccy;
         for (const [d, c] of ch.rows) {
@@ -1674,9 +2707,9 @@ var FinCore = (() => {
     if (res.updated.length) b.quotesAt = res.at;
     return res;
   }
-  async function connectorAlive(fetchFn, base = CONNECTOR) {
+  async function connectorAlive(fetchFn, base2 = CONNECTOR) {
     try {
-      const r = await fetchFn(`${base}/ping`);
+      const r = await fetchFn(`${base2}/ping`);
       return r.ok && (await r.json())?.ok === true;
     } catch {
       return false;
@@ -1684,28 +2717,28 @@ var FinCore = (() => {
   }
 
   // src/core/sync.ts
-  var enc = new TextEncoder();
-  var dec = new TextDecoder();
-  var b64 = (u) => {
+  var enc2 = new TextEncoder();
+  var dec2 = new TextDecoder();
+  var b642 = (u) => {
     let s = "";
     u.forEach((c) => s += String.fromCharCode(c));
     return btoa(s);
   };
-  var unb64 = (s) => Uint8Array.from(atob(s.replace(/\s/g, "")), (c) => c.charCodeAt(0));
+  var unb642 = (s) => Uint8Array.from(atob(s.replace(/\s/g, "")), (c) => c.charCodeAt(0));
   async function key(pass, salt) {
-    const k = await crypto.subtle.importKey("raw", enc.encode(pass), "PBKDF2", false, ["deriveKey"]);
+    const k = await crypto.subtle.importKey("raw", enc2.encode(pass), "PBKDF2", false, ["deriveKey"]);
     return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: 15e4, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
   }
   async function encryptJson(obj, pass) {
     const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
-    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await key(pass, salt), enc.encode(JSON.stringify(obj))));
-    return JSON.stringify({ v: 1, app: "finanzas-bandeja", salt: b64(salt), iv: b64(iv), data: b64(ct) });
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await key(pass, salt), enc2.encode(JSON.stringify(obj))));
+    return JSON.stringify({ v: 1, app: "finanzas-bandeja", salt: b642(salt), iv: b642(iv), data: b642(ct) });
   }
   async function decryptJson(txt, pass) {
     const o = JSON.parse(txt);
     if (o?.app !== "finanzas-bandeja") throw new Error("El archivo de la bandeja no es de Finanzas.");
     try {
-      return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(o.iv) }, await key(pass, unb64(o.salt)), unb64(o.data))));
+      return JSON.parse(dec2.decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb642(o.iv) }, await key(pass, unb642(o.salt)), unb642(o.data))));
     } catch {
       throw new Error("Contrase\xF1a de la bandeja incorrecta.");
     }
@@ -1723,11 +2756,11 @@ var FinCore = (() => {
       return { entries: [], sha: null };
     }
     if (!r.ok) throw new Error(ghError(r.status));
-    const j = await r.json(), txt = dec.decode(unb64(j.content));
+    const j = await r.json(), txt = dec2.decode(unb642(j.content));
     return { entries: (await decryptJson(txt, c.pass)).entries ?? [], sha: j.sha };
   }
   async function writeInbox(c, fetchFn, entries, sha, msg) {
-    const body = { message: msg, content: b64(enc.encode(await encryptJson({ entries }, c.pass))), ...sha ? { sha } : {} };
+    const body = { message: msg, content: b642(enc2.encode(await encryptJson({ entries }, c.pass))), ...sha ? { sha } : {} };
     const r = await fetchFn(api(c), { method: "PUT", headers: { ...hdr(c), "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (r.status === 409 || r.status === 422) return false;
     if (!r.ok) throw new Error(ghError(r.status));
@@ -1765,5 +2798,260 @@ var FinCore = (() => {
     return n2;
   }
   var newInboxId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+
+  // src/core/more.ts
+  var ORD2 = { deposit: 0, interest: 1, buy: 2, sell: 3 };
+  var sortTx = (a, b) => a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? "") || (ORD2[a.type] ?? 4) - (ORD2[b.type] ?? 4);
+  function mk(broker, seen, t) {
+    const k = [broker, t.date, t.time ?? "", t.type, t.symbol, t.qty.toFixed(8), t.amount.toFixed(4), t.description].join("|"), n2 = seen.get(k) ?? 0;
+    seen.set(k, n2 + 1);
+    return { id: hash(k + "#" + n2), ...t };
+  }
+  var base = (t) => ({ date: "", type: "other", symbol: "", name: "", qty: 0, price: 0, ccy: "EUR", amount: 0, commission: 0, fx: 1, description: "", ...t });
+  function parseTradeRepublicCsv(text) {
+    const rows = parseCsv(text.replace(/^\uFEFF/, "")), h = rows[0]?.map((x) => x.trim().toLowerCase()) ?? [];
+    const c = (n2) => h.indexOf(n2);
+    if (c("datetime") < 0 || c("category") < 0 || c("type") < 0 || c("amount") < 0 || c("transaction_id") < 0) throw new Error("No es una exportaci\xF3n de transacciones de Trade Republic.");
+    const g = (r, n2) => c(n2) >= 0 ? (r[c(n2)] ?? "").trim() : "", f = (r, n2) => {
+      const v = g(r, n2);
+      return v === "" ? 0 : Number(v);
+    };
+    const seen = /* @__PURE__ */ new Map(), txs = [];
+    for (const r of rows.slice(1)) {
+      const type = g(r, "type").toUpperCase(), cat = g(r, "category").toUpperCase(), date = g(r, "date"), time = g(r, "datetime").slice(11, 19), amount = f(r, "amount"), fee = f(r, "fee"), tax = f(r, "tax");
+      const isin = g(r, "symbol"), name = g(r, "name").trim() || g(r, "description"), ccy = g(r, "currency") || "EUR", desc = g(r, "description"), id0 = g(r, "transaction_id");
+      if (!date) continue;
+      let t = "other";
+      if (type === "BUY" || type === "SAVINGS_PLAN_EXECUTION" || type === "SAVEBACK" || type === "ROUND_UP") t = "buy";
+      else if (type === "SELL") t = "sell";
+      else if (/DIVIDEND|DISTRIBUTION/.test(type)) t = "dividend";
+      else if (/INTEREST/.test(type)) t = "interest";
+      else if (/INBOUND|DEPOSIT|TOP_UP/.test(type)) t = "deposit";
+      else if (/OUTBOUND|WITHDRAW|CARD_TRANSACTION|PAYOUT/.test(type)) t = "withdrawal";
+      else if (/FEE/.test(type)) t = "fee";
+      else if (/TAX/.test(type)) t = "withholding";
+      const shares = f(r, "shares"), qty = t === "buy" ? Math.abs(shares) : t === "sell" ? -Math.abs(shares) : 0;
+      const gross = t === "buy" || t === "sell" ? amount + fee : amount;
+      txs.push(mk("TR", seen, base({ date, time, type: t, symbol: t === "buy" || t === "sell" ? isin : "", name, qty, price: f(r, "price"), ccy, amount: gross, commission: fee, description: `${desc} \xB7 ${id0.slice(0, 8)}` })));
+      if (tax && t !== "buy" && t !== "sell") txs.push(mk("TR", seen, base({ date, time, type: "withholding", amount: tax, description: `Retenci\xF3n \xB7 ${desc}` })));
+      if (tax && (t === "buy" || t === "sell")) txs.push(mk("TR", seen, base({ date, time, type: "withholding", amount: tax, description: `Impuesto de la operaci\xF3n \xB7 ${desc}` })));
+    }
+    txs.sort(sortTx);
+    return { broker: "Trade Republic", account: "Trade Republic", base: "EUR", from: txs[0]?.date ?? "", to: txs.at(-1)?.date ?? "", cashEnd: null, txs };
+  }
+  var P_UNIT = 41950;
+  function parseMyInvestorFiscal(lines) {
+    const L = lines.map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+    if (!L.some((l) => /MyInvestor/i.test(l)) || !L.some((l) => /^INFORMACI[ÓO]N FISCAL \d{4}/.test(l))) throw new Error("No es un informe fiscal de MyInvestor.");
+    const year = +L.find((l) => /^INFORMACI[ÓO]N FISCAL \d{4}/.test(l)).match(/(\d{4})/)[1];
+    const seen = /* @__PURE__ */ new Map(), txs = [], prices = [];
+    const dmy2 = (s) => s.split("/").reverse().join("-"), N2 = "(-?[\\d.]+,\\d{2})";
+    for (let i = 0; i < L.length; i++) {
+      const head = L[i].match(/^(.*?) (SUSCRIPCI[ÓO]N|REEMBOLSO)$/);
+      if (head) {
+        const isinL = L.slice(i + 1, i + 3).find((x) => /^[A-Z]{2}[A-Z0-9]{9}\d\//.test(x)), isin = isinL?.slice(0, 12) ?? "";
+        const data = L.slice(i + 1, i + 4).map((x) => x.match(new RegExp(`^(.*?) (EUR|USD) (\\d{2}/\\d{2}/\\d{4}) FONDOS? ${N2} ${N2} ${N2} ${N2} ${N2} ${N2} ${N2}$`))).find(Boolean);
+        if (!isin || !data) continue;
+        const tail = (L.slice(i + 2, i + 6).find((x) => /INVERSI[ÓO]N$/.test(x)) ?? "").replace(/ ?INVERSI[ÓO]N$/, "");
+        const name = `${head[1]} ${data[1]} ${tail}`.replace(/\s+/g, " ").trim(), date = dmy2(data[3]);
+        const gross = num(data[4]), ret = num(data[6]), result = num(data[8]);
+        if (/SUSCRIP/.test(head[2])) txs.push(mk("MI", seen, base({ date, type: "buy", symbol: isin, name, qty: gross / P_UNIT, price: P_UNIT, ccy: data[2], amount: -gross, description: `Suscripci\xF3n ${name}` })));
+        else {
+          const cost = gross - result, q = cost / P_UNIT;
+          txs.push(mk("MI", seen, base({ date, type: "sell", symbol: isin, name, qty: -q, price: gross / q, ccy: data[2], amount: gross, description: `Reembolso ${name}` })));
+          if (ret) txs.push(mk("MI", seen, base({ date, type: "withholding", amount: -ret, description: `Retenci\xF3n IRPF del reembolso de ${name}` })));
+        }
+        continue;
+      }
+      const val = L[i].match(/^(.*) ([A-Z]{2}[A-Z0-9]{9}\d) ([\d.,]+) ([\d.,]+) ([\d.,]+) ([\d.,]+) (EUR|USD) [A-Z]{2} (\d{2}\/\d{2}\/\d{4}) ([\d.,]+)$/);
+      if (val) {
+        const value = num(val[9]), held = txs.filter((t) => t.symbol === val[2]).reduce((a, t) => a + t.qty, 0);
+        if (held > 0) prices.push({ symbol: val[2], date: dmy2(val[8]), price: value / held, ccy: val[7] });
+        continue;
+      }
+      const intr = L[i].match(new RegExp(`^CUENTA DE EFECTIVO [\\d ]+ \\d+ EUR ${N2} ${N2} ${N2}$`));
+      if (intr) {
+        txs.push(mk("MI", seen, base({ date: `${year}-12-31`, type: "interest", amount: num(intr[1]), description: `Intereses de la cuenta ${year}` })));
+        if (num(intr[2])) txs.push(mk("MI", seen, base({ date: `${year}-12-31`, type: "withholding", amount: -num(intr[2]), description: `Retenci\xF3n de intereses ${year}` })));
+        continue;
+      }
+      const promo = L[i].match(new RegExp(`^ABONO PROMOCION DINERARIA .*? ${N2} ${N2} ${N2} ${N2}$`));
+      if (promo) {
+        txs.push(mk("MI", seen, base({ date: `${year}-12-31`, type: "interest", amount: num(promo[2]), description: `Promoci\xF3n ${year}` })));
+        if (num(promo[3])) txs.push(mk("MI", seen, base({ date: `${year}-12-31`, type: "withholding", amount: -num(promo[3]), description: `Retenci\xF3n promoci\xF3n ${year}` })));
+      }
+    }
+    txs.sort(sortTx);
+    return { broker: "MyInvestor", account: "MyInvestor", base: "EUR", from: txs[0]?.date ?? `${year}-01-01`, to: txs.at(-1)?.date ?? `${year}-12-31`, cashEnd: null, txs, prices, year };
+  }
+  function parseCriptanInvestaxes(lines) {
+    const L = lines.map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+    if (!L.some((l) => /^CRIPTAN /.test(l)) || !L.some((l) => /INVESTAXES/i.test(l))) throw new Error("No es un informe fiscal de Criptan (Investaxes).");
+    const yi = L.findIndex((l) => l === "INFORME FISCAL"), year = +(L[yi + 1]?.match(/^(\d{4})$/)?.[1] ?? 0);
+    const seen = /* @__PURE__ */ new Map(), txs = [];
+    const v = (s) => num(s.replace("\u20AC", "")), q = (s) => num(s);
+    const start = L.findIndex((l) => /HISTORIAL COMPLETO/.test(l));
+    for (let i = Math.max(0, start); i < L.length; i++) {
+      if (!/^CRIPTAN /.test(L[i])) continue;
+      const inline = L[i].match(/^CRIPTAN (\d{2}\/\d{2}\/\d{4}) (.*)$/);
+      const before = inline ? null : L[i - 1]?.match(/^(\d{2}\/\d{2}\/\d{4})(?: (\S+))?$/), after = inline ? null : L[i + 1]?.match(/^(\d{1,2}:\d{2}:\d{2})(?: (\S+))?$/);
+      if (!inline && !before) continue;
+      const tok = inline ? inline[2].split(" ") : L[i].split(" ").slice(1);
+      const opWord = /^[A-Z_]+$/.test(tok[0]) && !/^(EUR|USDC|USDT|BTC|ETH)$/.test(tok[0]) && tok[0].length > 4 ? tok.shift() : "";
+      let op = `${before?.[2] ?? ""}${opWord}${after?.[2] ?? ""}`.toUpperCase();
+      if (op.startsWith("WITHDRAW")) op = "WITHDRAWAL";
+      else if (op.startsWith("WITHHOLD")) op = "WITHHOLDING";
+      else if (op.startsWith("INCOME")) op = "INCOME_NOT_TAXABLE";
+      const date = (inline?.[1] ?? before[1]).split("/").reverse().join("-");
+      const time = after?.[1] ?? (inline ? L.slice(i + 1, i + 3).find((x) => /^\d{1,2}:\d{2}:\d{2}$/.test(x)) ?? "" : "");
+      const legs = [];
+      for (let k = 0; k + 2 < tok.length; k += 3) legs.push({ asset: tok[k], qty: q(tok[k + 1]), value: v(tok[k + 2]) });
+      if (!legs.length) continue;
+      if (op === "INCOME_NOT_TAXABLE" || op === "DEPOSIT" && legs[0].asset === "EUR") {
+        txs.push(mk("CR", seen, base({ date, time, type: "deposit", amount: legs[0].value, description: "Ingreso de euros en Criptan" })));
+        continue;
+      }
+      if (op === "WITHDRAWAL" && legs[0].asset === "EUR") {
+        txs.push(mk("CR", seen, base({ date, time, type: "withdrawal", amount: -legs[0].value, description: "Retirada de euros de Criptan" })));
+        continue;
+      }
+      if (op === "TRADE" && legs.length >= 2) {
+        const [inn, out] = legs;
+        if (out.asset !== "EUR") txs.push(mk("CR", seen, base({ date, time, type: "sell", symbol: out.asset, name: out.asset, qty: -out.qty, price: out.value / out.qty, amount: out.value, description: `Cambio ${out.asset} \u2192 ${inn.asset}` })));
+        if (inn.asset !== "EUR") txs.push(mk("CR", seen, base({ date, time, type: "buy", symbol: inn.asset, name: inn.asset, qty: inn.qty, price: inn.value / inn.qty, amount: -inn.value, description: `Compra de ${inn.asset}` })));
+        continue;
+      }
+      if (op === "INTEREST" && legs[0].qty > 0) {
+        const l = legs[0];
+        txs.push(mk("CR", seen, base({ date, time, type: "interest", amount: l.value, description: `Intereses en ${l.asset}` })));
+        txs.push(mk("CR", seen, base({ date, time, type: "buy", symbol: l.asset, name: l.asset, qty: l.qty, price: l.value / l.qty, amount: -l.value, description: `Intereses cobrados en ${l.asset}` })));
+      }
+    }
+    txs.sort(sortTx);
+    const holdings2 = L.map((l) => l.match(/^P-100 ([A-Z0-9]+) ([\d.,]+) ([\d.,]+)€$/)).filter(Boolean).map((m) => ({ symbol: m[1], qty: num(m[2]), value: num(m[3]) }));
+    return { broker: "Criptan", account: "Criptan", base: "EUR", from: txs[0]?.date ?? `${year}-01-01`, to: `${year}-12-31`, cashEnd: null, txs, holdings: holdings2, year, kind: "crypto" };
+  }
+  function parseDegiroAccount(text) {
+    const rows = parseCsv(text.replace(/^\uFEFF/, "")), h = (rows[0] ?? []).map((x) => x.trim().toLowerCase());
+    const iD = h.findIndex((x) => x === "fecha" || x === "date"), iDesc = h.findIndex((x) => x === "descripci\xF3n" || x === "description"), iProd = h.findIndex((x) => x === "producto" || x === "product");
+    const iIsin = h.indexOf("isin"), iFx = h.findIndex((x) => x === "tipo" || x === "fx"), iCh = h.findIndex((x) => x === "variaci\xF3n" || x === "change"), iOrd = h.findIndex((x) => /id orden|order id/.test(x)), iTime = h.findIndex((x) => x === "hora" || x === "time");
+    if (iD < 0 || iDesc < 0 || iCh < 0 || iFx < 0 || h.some((x) => x === "n\xFAmero" || x === "quantity")) throw new Error("No es un estado de cuenta de Degiro.");
+    const R2 = [];
+    for (const r of rows.slice(1)) {
+      if (!r[iD]?.trim()) {
+        if (R2.length && r[iDesc]) R2.at(-1).desc += " " + r[iDesc].trim();
+        continue;
+      }
+      const [d, m, y] = r[iD].trim().split("-");
+      if (!y) continue;
+      R2.push({ date: `${y}-${m}-${d}`, time: r[iTime] ?? "", prod: (r[iProd] ?? "").trim(), isin: (r[iIsin] ?? "").trim(), desc: (r[iDesc] ?? "").trim(), fx: r[iFx] ? num(r[iFx]) : 0, ccy: (r[iCh] ?? "").trim(), amt: r[iCh + 1] ? num(r[iCh + 1]) : 0, ord: (r[iOrd] ?? "").trim() });
+    }
+    R2.reverse();
+    const seen = /* @__PURE__ */ new Map(), txs = [];
+    const fxRows = R2.filter((r) => !r.ord && /Retirada Cambio de Divisa|FX Withdrawal/i.test(r.desc) && r.ccy !== "EUR" && r.fx);
+    const rateFor = (r) => fxRows.filter((x) => x.ccy === r.ccy && x.date >= r.date && Date.parse(x.date) - Date.parse(r.date) < 12 * 864e5).sort((a, b) => a.date.localeCompare(b.date))[0]?.fx ?? fxRows.filter((x) => x.ccy === r.ccy).sort((a, b) => Math.abs(Date.parse(a.date) - Date.parse(r.date)) - Math.abs(Date.parse(b.date) - Date.parse(r.date)))[0]?.fx ?? 1;
+    const eurOf = (r) => r.ccy === "EUR" || !r.ccy ? r.amt : r.amt / rateFor(r);
+    for (const r of R2) {
+      const d = r.desc;
+      if (r.ord || /^(Compra|Venta|Buy|Sell) |CAMBIO DE PRODUCTO|PRODUCT CHANGE|Costes de transacción|Transaction (and\/or third party )?(costs|fees)|Cambio de Divisa|FX (Credit|Debit|Withdrawal|Deposit)|Cash Sweep|^Transferir (a|desde) su Cuenta|Transfer (to|from) your Cash Account/i.test(d)) continue;
+      if (!r.amt) continue;
+      let type = null;
+      if (/Withdrawal|Retirada/i.test(d)) type = "withdrawal";
+      else if (/^(flatex )?Deposit$|^Ingreso$|^flatex Deposit|Ingreso SEPA|iDEAL|^Deposit/i.test(d)) type = "deposit";
+      else if (/Retenci[oó]n|Dividend Tax|Withholding/i.test(d)) type = "withholding";
+      else if (/Dividendo|Dividend|Distribuci[oó]n|Capital return/i.test(d)) type = "dividend";
+      else if (/Inter[eé]s|Interest|Promoci[oó]n|Promotion|Reembolso/i.test(d)) type = "interest";
+      else if (/Comisi[oó]n|Fee|Tasa|ADR/i.test(d)) type = "fee";
+      if (!type) continue;
+      const eur = eurOf(r), isDiv = type === "dividend" || type === "withholding";
+      txs.push(mk("DGA", seen, base({ date: r.date, time: r.time, type, symbol: isDiv ? r.isin : "", name: isDiv ? r.prod : "", ccy: r.ccy || "EUR", fx: r.ccy && r.ccy !== "EUR" ? 1 / rateFor(r) : 1, amount: eur, description: d })));
+    }
+    txs.sort(sortTx);
+    return { broker: "Degiro", account: "Degiro", base: "EUR", from: R2[0]?.date ?? "", to: R2.at(-1)?.date ?? "", cashEnd: null, txs };
+  }
+  var CR_INTERNAL = /DEPOSIT$|reinvestment|savings-transfer|custody|^EARN-FLEX-VARIABLE$|^EARN_90-RETURN$|WITHDRAWAL$/i;
+  function parseCriptanCsv(text) {
+    const raw = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter((l) => l.trim()).map((l) => /^".*"$/.test(l.trim()) ? l.trim().slice(1, -1).replace(/""/g, '"') : l).join("\n");
+    const rows = parseCsv(raw), h = (rows[0] ?? []).map((x) => x.trim().toLowerCase());
+    const c = (n2) => h.indexOf(n2);
+    if (c("type") < 0 || c("o_amount") < 0 || c("d_amount") < 0 || c("market_price") < 0 || c("created") < 0) throw new Error("No es una exportaci\xF3n de movimientos de Criptan.");
+    const seen = /* @__PURE__ */ new Map(), txs = [];
+    const g = (r, n2) => (r[c(n2)] ?? "").trim(), f = (r, n2) => {
+      const v = g(r, n2);
+      return v === "" ? 0 : Number(v);
+    };
+    const all = rows.slice(1).filter((r) => g(r, "created")).sort((a, b) => g(a, "created").localeCompare(g(b, "created")));
+    for (const r of all) {
+      const type = g(r, "type"), date = g(r, "created").slice(0, 10), time = g(r, "created").slice(11, 19), px = f(r, "market_price");
+      const o = g(r, "origin"), oa = f(r, "o_amount"), dst = g(r, "destination"), da = f(r, "d_amount"), fee = f(r, "fee"), feeC = g(r, "fee_currency") || o || dst, id0 = g(r, "id");
+      const t0 = { date, time, description: `${type} \xB7 ${id0.slice(0, 10)}` };
+      const feeSell = (asset, q) => {
+        if (q > 0 && asset && asset !== "EUR") txs.push(mk("CRC", seen, base({ ...t0, type: "sell", symbol: asset, name: asset, qty: -q, price: 0, amount: 0, description: `Comisi\xF3n en ${asset} \xB7 ${type}` })));
+      };
+      if (type === "fiat-deposit") {
+        txs.push(mk("CRC", seen, base({ ...t0, type: "deposit", amount: da, description: "Ingreso de euros en Criptan" })));
+        continue;
+      }
+      if (type === "fiat-withdrawal") {
+        txs.push(mk("CRC", seen, base({ ...t0, type: "withdrawal", amount: -(oa || da), description: "Retirada de euros de Criptan" })));
+        continue;
+      }
+      if (type === "crypto-buy" || type === "crypto-sell" || type === "crypto-swap") {
+        const value = dst === "EUR" ? da : o === "EUR" ? oa : da * px;
+        if (o !== "EUR") txs.push(mk("CRC", seen, base({ ...t0, type: "sell", symbol: o, name: o, qty: -oa, price: value / oa, amount: value, description: `Cambio ${o} \u2192 ${dst}` })));
+        if (dst !== "EUR") txs.push(mk("CRC", seen, base({ ...t0, type: "buy", symbol: dst, name: dst, qty: da, price: value / da, amount: -value, description: `Compra de ${dst}${fee ? ` (comisi\xF3n ${fee} ${feeC} incluida)` : ""}` })));
+        continue;
+      }
+      if (/REWARD/i.test(type) && da > 0 && dst) {
+        const v = da * px;
+        txs.push(mk("CRC", seen, base({ ...t0, type: "interest", amount: v, description: `Intereses en ${dst} (${type})` })));
+        txs.push(mk("CRC", seen, base({ ...t0, type: "buy", symbol: dst, name: dst, qty: da, price: px, amount: -v, description: `Intereses cobrados en ${dst}` })));
+        continue;
+      }
+      if (type === "crypto-send" && o && oa > 0) {
+        txs.push(mk("CRC", seen, base({ ...t0, type: "sell", symbol: o, name: o, qty: -oa, price: 0, amount: 0, description: `Env\xEDo de ${o} fuera de Criptan`, manual: false, xfer: true })));
+        continue;
+      }
+      if (type === "crypto-receive" && dst && da > 0) {
+        txs.push(mk("CRC", seen, base({ ...t0, type: "buy", symbol: dst, name: dst, qty: da, price: px, amount: -da * px, description: `Recepci\xF3n de ${dst} en Criptan`, xfer: true })));
+        continue;
+      }
+      if (CR_INTERNAL.test(type)) {
+        if (/WITHDRAWAL$/i.test(type)) feeSell(feeC, fee);
+        continue;
+      }
+    }
+    txs.sort(sortTx);
+    txs.forEach((t) => t.src = "csv");
+    return { broker: "Criptan", account: "Criptan", base: "EUR", from: txs[0]?.date ?? "", to: txs.at(-1)?.date ?? "", cashEnd: null, txs, kind: "crypto", src: "csv" };
+  }
+  function parseBybitAssetChanges(text) {
+    const lines = text.replace(/^\uFEFF/, "").split(/\r?\n/), hi = lines.findIndex((l) => /^Uid,Date & Time\(UTC\),Coin,QTY,Type/i.test(l.trim()));
+    if (hi < 0) throw new Error("No es un historial de activos de Bybit.");
+    const rows = parseCsv(lines.slice(hi).join("\n")), h = rows[0].map((x) => x.trim().toLowerCase()), c = (n2) => h.indexOf(n2);
+    const seen = /* @__PURE__ */ new Map(), txs = [];
+    const sorted = rows.slice(1).filter((r) => r[c("date & time(utc)")]).sort((a, b) => a[c("date & time(utc)")].localeCompare(b[c("date & time(utc)")]));
+    for (const r of sorted) {
+      const dt = r[c("date & time(utc)")].trim(), date = dt.slice(0, 10), time = dt.slice(11, 19), coin = (r[c("coin")] ?? "").trim(), q = Number(r[c("qty")]), type = (r[c("type")] ?? "").trim(), desc = (r[c("description")] ?? "").trim();
+      if (!coin || !q) continue;
+      const t0 = { date, time, symbol: coin, name: coin, description: `${type}${desc ? " \xB7 " + desc : ""}` };
+      const priced = (kind) => {
+        const flag = { needsPrice: kind };
+        if (kind === "buy") txs.push(mk("BY", seen, base({ ...t0, symbol: "", name: "", type: "deposit", amount: 0, description: `Pago con tarjeta \xB7 ${coin}`, ...flag })));
+        else txs.push(mk("BY", seen, base({ ...t0, symbol: "", name: "", type: "interest", amount: 0, description: `${desc || type} en ${coin}`, ...flag })));
+        txs.push(mk("BY", seen, base({ ...t0, type: "buy", qty: q, price: 0, amount: 0, ...flag })));
+      };
+      if (/^Deposit$/i.test(type) && q > 0) txs.push(mk("BY", seen, base({ ...t0, type: "buy", qty: q, price: 0, amount: 0, xfer: true, description: `Recibido en Bybit \xB7 ${coin}` })));
+      else if (/^Withdraw/i.test(type) && q < 0) txs.push(mk("BY", seen, base({ ...t0, type: "sell", qty: q, price: 0, amount: 0, xfer: true, description: `Enviado desde Bybit \xB7 ${coin}` })));
+      else if (/^Fiat$/i.test(type) && q > 0) priced("buy");
+      else if (/Airdrop|Bonus|Reward|Yield|Interest|Distribution/i.test(type + " " + desc) && q > 0) priced("income");
+      else if (/^Fee$/i.test(type) && q < 0) txs.push(mk("BY", seen, base({ ...t0, type: "sell", qty: q, price: 0, amount: 0, description: `Comisi\xF3n en ${coin}` })));
+    }
+    txs.sort(sortTx);
+    return { broker: "Bybit", account: "Bybit", base: "EUR", from: txs[0]?.date ?? "", to: txs.at(-1)?.date ?? "", cashEnd: null, txs, kind: "crypto" };
+  }
+
+  // src/core/index.ts
+  var VERSION = true ? "20261222162920" : "dev";
   return __toCommonJS(index_exports);
 })();
